@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEBA GHOR — Country Visa Service & Agent Wallet</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #e2e8f0;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b141c;
+      --surface: #13202c;
+      --surface-alt: #1a2a38;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --border: #233545;
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --bg: #0b141c;
+        --surface: #13202c;
+        --surface-alt: #1a2a38;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #60a5fa;
+        --primary-hover: #3b82f6;
+        --primary-soft: rgba(96, 165, 250, 0.16);
+        --border: #233545;
+        --success: #4ade80;
+        --success-soft: rgba(74, 222, 128, 0.14);
+        --warn: #fbbf24;
+        --warn-soft: rgba(251, 191, 36, 0.14);
+        --danger: #f87171;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.45;
+      padding-bottom: 92px;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .brand-icon {
+      color: #0b141c;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 10px;
+    }
+
+    /* Segmented Role Switcher */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .badge.success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* Agent Banner */
+    .agent-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .agent-strip-info {
+      font-size: 13px;
+    }
+
+    .agent-strip-info strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .menu-item {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .menu-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .menu-item-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .menu-item-price {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Photo Upload Zone */
+    .upload-box {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: var(--surface-alt);
+    }
+
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .photo-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .photo-preview-wrap img {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .stepper button {
+      width: 48px;
+      height: 48px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stepper span {
+      min-width: 40px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Billing Table */
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 6px 0;
+      color: var(--muted);
+    }
+
+    .bill-row.total {
+      border-top: 1px solid var(--border);
+      margin-top: 6px;
+      padding-top: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Wallet Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    /* Milestones */
+    .milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .milestone {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      opacity: 0.6;
+    }
+
+    .milestone.done, .milestone.current {
+      opacity: 1;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .milestone-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--border);
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .milestone.done .milestone-dot {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .milestone.done .milestone-dot {
+      color: #0b141c;
+    }
+
+    .milestone.current .milestone-dot {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 2px solid var(--warn);
+    }
+
+    /* Wallet KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .wallet-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      color: #0b141c;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Activity List */
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    html[data-theme="dark"] .chip.active {
+      color: #0b141c;
+    }
+
+    .ledger-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ledger-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* Sticky Bottom Action Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 20;
+    }
+
+    .sticky-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 20, 28, 0.65);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 60;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+    }
+    .cart-item:last-child { margin-bottom: 0; }
+    .cart-item.conflict {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+    }
+    .cart-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+    .alert-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+    }
+    .alert-box.warn {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--text);
+    }
+    .alert-box.ok {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .flag-icon {
+      width: 26px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+      overflow: hidden;
+    }
+    .menu-item-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .guide-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .guide-step {
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .guide-step strong {
+      display: block;
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    @media (max-width: 420px) {
+      .guide-steps { grid-template-columns: 1fr; }
+    }
+    .chat-box {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .chat-msg {
+      max-width: 84%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .chat-msg.agent {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .chat-msg.user {
+      color: #0b141c;
+    }
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-label="SEBA GHOR Logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 10.5L12 3.5L21 10.5V19.5C21 20.33 20.33 21 19.5 21H4.5C3.67 21 3 20.33 3 19.5V10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="8.5" y="10" width="7" height="8" rx="1.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.3 14.2L11.5 15.4L13.9 12.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" id="brandTitle">SEBA GHOR</div>
+          <div class="brand-sub" id="brandSub">Malaysia Visa Service · System Theme</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn hidden" id="btnBackToAgent" title="Switch to Agent View" style="font-size:12px;">Agent View</button>
+        <button type="button" class="icon-btn" id="btnOpenAdmin" title="Admin Only Panel" style="font-size:12px;">Admin</button>
+        <button type="button" class="icon-btn" id="btnOpenSupport" title="Live Agent Support" style="color: var(--primary);">Support</button>
+        <button type="button" class="icon-btn" id="btnLangToggle" title="Switch Language (English / বাংলা)">বাংলা</button>
+        <button type="button" class="icon-btn" id="btnVerifyModal" title="Account & 2FA">
+          <span id="authStatusBadge">2FA ✓</span>
+        </button>
+        <button type="button" class="icon-btn" id="btnThemeToggle" title="Switch Theme">
+          Theme: Auto
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="tabs" id="mainNavTabs" aria-label="Primary Views" style="grid-template-columns: repeat(4, 1fr);">
+      <button type="button" class="tab-btn active" id="tabGuideBtn" data-tab="guide">1. User Guide</button>
+      <button type="button" class="tab-btn" id="tabOrderBtn" data-tab="order">2. Place Order</button>
+      <button type="button" class="tab-btn" id="tabTrackBtn" data-tab="track">3. Order Status</button>
+      <button type="button" class="tab-btn" id="tabWallet" data-tab="wallet">4. Agent Wallet</button>
+    </nav>
+
+    <!-- FIRST PAGE AFTER LOGIN: USER GUIDE -->
+    <section id="view-guide">
+      <div class="agent-strip">
+        <div class="agent-strip-info">
+          <strong>Verified Agent: Amirul H. (@amirul_agent)</strong>
+          <span id="guideAgentSub">5% agent commission auto-credits to wallet on delivery</span>
+        </div>
+        <span class="badge success">Verified</span>
+      </div>
+
+      <div class="card" id="orderGuideCard">
+        <div class="card-header">
+          <h2 class="card-title" id="guideTitle">How to Order (User Guide)</h2>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="chip active" id="btnGuideEn" style="min-height:30px;">English</button>
+            <button type="button" class="chip" id="btnGuideBn" style="min-height:30px;">বাংলা</button>
+          </div>
+        </div>
+        <div class="guide-steps" id="guideSteps" style="margin-bottom: 14px;">
+          <div class="guide-step">
+            <strong id="gStep1Title">1. Select Country</strong>
+            <span id="gStep1Desc">Pick the country card (Vietnam &amp; Philippines RM 65, others RM 50).</span>
+          </div>
+          <div class="guide-step">
+            <strong id="gStep2Title">2. Photo &amp; Details</strong>
+            <span id="gStep2Desc">Attach passport photo and enter Name, Passport, Country &amp; DOB.</span>
+          </div>
+          <div class="guide-step">
+            <strong id="gStep3Title">3. Check Cart Alerts</strong>
+            <span id="gStep3Desc">Add multiple people to cart; auto-check flags duplicate or photo conflicts.</span>
+          </div>
+          <div class="guide-step">
+            <strong id="gStep4Title">4. Delivery &amp; Pay</strong>
+            <span id="gStep4Desc">Tap Delivery &amp; Payment to enter address and pay from your own account.</span>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="btnStartOrdering" style="width: 100%;">
+          Start Ordering →
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: BUYER PHOTO-ORDER FLOW -->
+    <section id="view-order" class="hidden">
+      <div class="agent-strip">
+        <div class="agent-strip-info">
+          <strong>Verified Agent: Amirul H. (@amirul_agent)</strong>
+          <span>5% agent commission auto-credits to wallet on delivery</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="btn-secondary" id="btnQuickShareRef" style="min-height:34px; padding:0 10px; font-size:12px;">Share Link</button>
+          <span class="badge success">Verified</span>
+        </div>
+      </div>
+
+      <!-- Country Product List (Visa Service in Malaysia) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="selectCountryTitle">Select Country</h2>
+          <span class="badge">VN &amp; PH: RM 65 · Others: RM 50</span>
+        </div>
+        <div class="field" style="margin-bottom: 10px;">
+          <input id="countrySearchInput" class="input" type="search" placeholder="Search country (e.g., Vietnam, Bangladesh, Nepal)..." />
+        </div>
+        <div class="filter-chips" id="countryPriceFilters" style="margin-bottom: 12px;">
+          <button type="button" class="chip active" data-price="all">All Countries (11)</button>
+          <button type="button" class="chip" data-price="50">RM 50.00 (9)</button>
+          <button type="button" class="chip" data-price="65">RM 65.00 (2)</button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+
+      <!-- 2-Photo Document Attachment + Client-Side Compression -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="attachPhotoTitle">Document Photos (Up to 2)</h2>
+          <span class="badge" id="compressionBadge">3G-Ready</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr; gap: 10px;">
+          <!-- Photo 1 -->
+          <div class="upload-box">
+            <div style="font-size: 13px; font-weight: 700;" id="photo1Label">Photo 1 · Person Photo Only</div>
+            <div style="font-size: 11px; color: var(--muted);" id="photo1Sub">Accepts portrait / headshot photo of the person</div>
+            <div class="upload-actions">
+              <label class="btn-secondary" for="photoInput1" style="cursor: pointer; min-height: 40px; font-size: 13px;">
+                Upload Photo 1
+              </label>
+              <input type="file" id="photoInput1" accept="image/*" class="hidden" />
+              <button type="button" class="btn-secondary" id="btnSamplePhoto1" style="min-height: 40px; font-size: 13px;">
+                Sample 1
+              </button>
+            </div>
+            <div class="photo-preview-wrap hidden" id="photoPreviewWrap1">
+              <img id="photoPreviewImg1" alt="Document Photo 1" />
+              <div>
+                <div style="font-size: 13px; font-weight: 700;" id="photoFileName1">passport_page.webp</div>
+                <div style="font-size: 12px; color: var(--success);" id="photoCompressInfo1">Compressed · Ready</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 2 -->
+          <div class="upload-box">
+            <div style="font-size: 13px; font-weight: 700;" id="photo2Label">Photo 2 · Person FOMEMA Biodata Page</div>
+            <div style="font-size: 11px; color: var(--muted);" id="photo2Sub">Accepts FOMEMA medical biodata page only</div>
+            <div class="upload-actions">
+              <label class="btn-secondary" for="photoInput2" style="cursor: pointer; min-height: 40px; font-size: 13px;">
+                Upload Photo 2
+              </label>
+              <input type="file" id="photoInput2" accept="image/*" class="hidden" />
+              <button type="button" class="btn-secondary" id="btnSamplePhoto2" style="min-height: 40px; font-size: 13px;">
+                Sample 2
+              </button>
+            </div>
+            <div class="photo-preview-wrap hidden" id="photoPreviewWrap2">
+              <img id="photoPreviewImg2" alt="Document Photo 2" />
+              <div>
+                <div style="font-size: 13px; font-weight: 700;" id="photoFileName2">supporting_doc.webp</div>
+                <div style="font-size: 12px; color: var(--success);" id="photoCompressInfo2">Compressed · Ready</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Automatic Photo & Input Match Scanner -->
+          <div class="alert-box warn" id="photoScanBox" style="margin-top: 4px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+              <strong id="photoScanTitle">Auto Document Scan &amp; Match</strong>
+              <span class="badge warn" id="photoScanBadge">Needs 2 Photos</span>
+            </div>
+            <div id="photoScanDetail" style="font-size: 12px;">
+              Attach Photo 1 &amp; Photo 2 to auto-scan and match with applicant details.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Applicant Details & Delivery Address -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="applicantTitle">Applicant Details</h2>
+          <span class="badge">Required</span>
+        </div>
+        <div class="field">
+          <label for="applicantName">Full Name (as in Passport)</label>
+          <input id="applicantName" class="input" type="text" value="Md. Rahman Hossain" placeholder="Enter full name" />
+        </div>
+        <div class="field">
+          <label for="passportNumber">Passport Number</label>
+          <input id="passportNumber" class="input" type="text" value="A09482715" placeholder="e.g., A09482715" />
+        </div>
+        <div class="field">
+          <label for="countryName">Country Name</label>
+          <select id="countryName" class="input"></select>
+        </div>
+        <div class="field">
+          <label for="applicantDob">Date of Birth</label>
+          <input id="applicantDob" class="input" type="date" value="1994-05-14" />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 12px;">
+          <button type="button" class="btn-primary" id="btnAddToCart">
+            + Add Applicant to Cart
+          </button>
+          <button type="button" class="btn-secondary" id="btnClearForm">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Automatic Cart Duplicate & Conflict Checker -->
+      <div class="card" id="cartCheckCard">
+        <div class="card-header">
+          <h2 class="card-title" id="cartCheckTitle">Auto Cart Duplicate &amp; Photo Check</h2>
+          <span class="badge success" id="cartCheckBadge">All Unique</span>
+        </div>
+        <div class="alert-box ok" id="cartCheckAlert">
+          All cart items have unique passport details.
+        </div>
+      </div>
+
+      <!-- Cart Items List -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Order Cart (<span id="cartCount">0</span>)</h2>
+          <span class="badge" id="cartSubtotalBadge">RM 0.00</span>
+        </div>
+        <div id="cartList"></div>
+      </div>
+
+    </section>
+
+    <!-- VIEW 2: ORDER STATUS & DELIVERY MILESTONES -->
+    <section id="view-track" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="trackOrderId">Order #SG-4092</h2>
+            <div style="font-size: 12px; color: var(--muted);" id="trackOrderSummary">2 Visa Orders (BD, VN) · RM 130.00</div>
+          </div>
+          <span class="badge warn" id="trackStatusBadge">Shipped</span>
+        </div>
+        <div class="milestone-list" id="milestoneList"></div>
+        <div style="margin-top: 14px; display: flex; gap: 10px;">
+          <button type="button" class="btn-primary" id="btnAdvanceStage" style="width: 100%;">
+            Advance Next Milestone
+          </button>
+        </div>
+        <div style="font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center;">
+          No live GPS needed — marking Delivered releases pending commission to Available Balance.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: AGENT COMMISSION WALLET -->
+    <section id="view-wallet" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Available Balance</div>
+          <div class="kpi-value" id="kpiAvailable" style="color: var(--primary);">RM 1,280.00</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Pending (In Delivery)</div>
+          <div class="kpi-value" id="kpiPending">RM 340.00</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Lifetime Commission</div>
+          <div class="kpi-value" id="kpiLifetime">RM 4,920.00</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Verified Buyers</div>
+          <div class="kpi-value" id="kpiBuyers">38</div>
+        </div>
+      </div>
+
+      <div class="wallet-actions">
+        <button type="button" class="btn-secondary" id="btnReinvestOrder">
+          Order with Wallet
+        </button>
+        <button type="button" class="btn-primary" id="btnOpenWithdraw">
+          Withdraw to Bank
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="inviteTitle">Invite Customers (Referral Link)</h2>
+          <span class="badge">5% Commission</span>
+        </div>
+        <div style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">
+          Share your verified link so new customers can join and place orders under your account.
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <input id="referralLinkInput" class="input" type="text" value="https://sebaghor.my/join?ref=amirul_agent" readonly style="font-size: 13px; min-height: 44px;" />
+          <button type="button" class="btn-secondary" id="btnCopyRefLink" style="white-space: nowrap;">Copy</button>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;">
+          <button type="button" class="btn-secondary" id="btnOpenRefModal">QR &amp; Share</button>
+          <button type="button" class="btn-primary" id="btnOpenRefPage" style="min-height: 44px; font-size: 14px;">Open Referral Link</button>
+        </div>
+      </div>
+
+      <!-- Admin QR Payment Settings -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="adminQrTitle">Admin Payment QR Settings</h2>
+          <span class="badge">Admin Control</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+          <img id="adminQrPreview" alt="Admin QR Preview" style="width:84px; height:84px; border-radius:10px; background:#ffffff; padding:4px; border:1px solid var(--border); object-fit:contain; flex-shrink:0;" />
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">
+              Upload a new DuitNow / Bank QR image or edit merchant details to receive customer payments.
+            </div>
+            <label class="btn-secondary" for="adminQrUpload" style="cursor:pointer; min-height:38px; font-size:13px;">
+              Upload New QR Image
+            </label>
+            <input type="file" id="adminQrUpload" accept="image/*" class="hidden" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="adminQrMerchantInput">QR Merchant / Account Name</label>
+          <input id="adminQrMerchantInput" class="input" type="text" value="SEBA GHOR · Maybank QR" />
+        </div>
+        <div class="field">
+          <label for="adminQrRefInput">QR Account / Reference ID</label>
+          <input id="adminQrRefInput" class="input" type="text" value="DN-884120" />
+        </div>
+        <button type="button" class="btn-primary" id="btnSaveAdminQr" style="width:100%; min-height:44px; font-size:14px;">
+          Save &amp; Update Payment QR
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="activityTitle">Wallet Activity &amp; Insights</h2>
+          <span class="badge success">KYC Verified</span>
+        </div>
+        <div class="filter-chips" id="ledgerFilters">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="commission">Commissions</button>
+          <button type="button" class="chip" data-filter="withdraw">Withdrawals</button>
+          <button type="button" class="chip" data-filter="spend">Wallet Orders</button>
+        </div>
+        <div id="ledgerList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: NEW CUSTOMER REFERRAL ONBOARDING INTERFACE -->
+    <section id="view-join" class="hidden">
+      <div class="agent-strip">
+        <div class="agent-strip-info">
+          <strong>Invited by Verified Agent: Amirul H.</strong>
+          <span>Referral Code: <code id="joinRefCode">@amirul_agent</code> · Access Unlocked</span>
+        </div>
+        <span class="badge success">Invite Valid</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="joinTitle">Create New Customer Account</h2>
+          <span class="badge" id="joinStepBadge">Step 1 of 2</span>
+        </div>
+        <div style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
+          New users can only join through a verified agent link. Verify your Gmail and phone number to start ordering.
+        </div>
+
+        <div class="field">
+          <label for="joinFullName">Your Full Name</label>
+          <input id="joinFullName" class="input" type="text" placeholder="e.g., Siti Nurhaliza" />
+        </div>
+
+        <div class="field">
+          <label for="joinGmail">Gmail Account (Required for Verification)</label>
+          <div style="display: flex; gap: 8px;">
+            <input id="joinGmail" class="input" type="email" placeholder="yourname@gmail.com" />
+            <button type="button" class="btn-secondary" id="btnVerifyGmail" style="white-space: nowrap;">Verify Gmail</button>
+          </div>
+          <div id="gmailVerifyStatus" style="font-size: 12px; color: var(--muted); margin-top: 4px;">
+            Must be a valid @gmail.com address
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="joinPhone">Phone Number (2-Step Verification)</label>
+          <div style="display: flex; gap: 8px;">
+            <input id="joinPhone" class="input" type="tel" placeholder="+60 12-345 6789" />
+            <button type="button" class="btn-secondary" id="btnSendOtp" style="white-space: nowrap;">Send OTP</button>
+          </div>
+        </div>
+
+        <div class="field hidden" id="otpFieldWrap">
+          <label for="joinOtp">Enter 6-Digit SMS OTP (Demo: 123456)</label>
+          <input id="joinOtp" class="input" type="text" maxlength="6" placeholder="123456" />
+        </div>
+
+        <button type="button" class="btn-primary" id="btnCompleteJoin" style="width: 100%; margin-top: 8px;">
+          Verify 2FA &amp; Enter Marketplace
+        </button>
+      </div>
+    </section>
+  </div>
+
+    <!-- VIEW 5: ADMIN-ONLY CONTROL PANEL -->
+    <section id="view-admin" class="hidden">
+      <div class="agent-strip" style="background: var(--warn-soft);">
+        <div class="agent-strip-info">
+          <strong id="adminHeaderTitle">Admin Control Center (Restricted)</strong>
+          <span>Live monitoring: Payments, Orders, Delivery, Customer Data &amp; Bank Details</span>
+        </div>
+        <button type="button" class="btn-secondary" id="btnExitAdmin" style="min-height:34px; padding:0 10px; font-size:12px;">Exit Admin</button>
+      </div>
+
+      <!-- Admin KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Total Payments</div>
+          <div class="kpi-value" id="admTotalPayments" style="color: var(--primary);">RM 0.00</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Total Orders</div>
+          <div class="kpi-value" id="admTotalOrders">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Active Deliveries</div>
+          <div class="kpi-value" id="admPendingDeliveries" style="color: var(--warn);">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Live Logged-In Users</div>
+          <div class="kpi-value" id="admLiveUsers" style="color: var(--success);">1</div>
+        </div>
+      </div>
+
+      <!-- Admin Section Filter Tabs -->
+      <div class="filter-chips" id="adminSubTabs">
+        <button type="button" class="chip active" data-adm="live">Live Logins &amp; Feed</button>
+        <button type="button" class="chip" data-adm="orders">Orders &amp; Delivery</button>
+        <button type="button" class="chip" data-adm="customers">Customer Data</button>
+        <button type="button" class="chip" data-adm="banks">Bank &amp; Payment Info</button>
+      </div>
+
+      <!-- Panel A: Live Logins & Action Feed -->
+      <div class="card" id="admPanel-live">
+        <div class="card-header">
+          <h2 class="card-title">Live Customer Logins &amp; Activity</h2>
+          <span class="badge success">Live</span>
+        </div>
+        <div id="admLiveFeed"></div>
+      </div>
+
+      <!-- Panel B: Orders, Payments & Delivery Control -->
+      <div class="card hidden" id="admPanel-orders">
+        <div class="card-header">
+          <h2 class="card-title">All Orders, Payments &amp; Delivery</h2>
+          <span class="badge">Take Action</span>
+        </div>
+        <div id="admOrdersList"></div>
+      </div>
+
+      <!-- Panel C: Customer Data (Passport, DOB, Country, Gmail, 2FA) -->
+      <div class="card hidden" id="admPanel-customers">
+        <div class="card-header">
+          <h2 class="card-title">Customer &amp; Applicant Records</h2>
+          <span class="badge">Verified Data</span>
+        </div>
+        <div id="admCustomersList"></div>
+      </div>
+
+      <!-- Panel D: All Bank & Payment Details -->
+      <div class="card hidden" id="admPanel-banks">
+        <div class="card-header">
+          <h2 class="card-title">Bank Accounts, Cards &amp; QR Info</h2>
+          <span class="badge">Finance</span>
+        </div>
+        <div id="admBanksList"></div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT PAGE: DELIVERY ADDRESS & PAYMENT (LAST PAGE) -->
+    <section id="view-checkout" class="hidden">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <button type="button" class="btn-secondary" id="btnBackToCart" style="min-height: 40px;">← Back to Cart</button>
+        <span class="badge">Final Step · Checkout</span>
+      </div>
+
+      <!-- Delivery Address Section -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="deliveryTitle">Delivery Address</h2>
+          <span class="badge">Courier</span>
+        </div>
+        <div class="field">
+          <label for="deliveryAddress">Full Delivery Address (Permit / Documents)</label>
+          <input id="deliveryAddress" class="input" type="text" value="No. 18, Jalan Bukit Bintang, 55100 Kuala Lumpur" placeholder="Enter Malaysia delivery address" />
+        </div>
+        <div class="field">
+          <label for="deliveryNote">Delivery Note (Optional)</label>
+          <input id="deliveryNote" class="input" type="text" placeholder="e.g., Call upon arrival at guardhouse" />
+        </div>
+      </div>
+
+      <!-- Itemized Billing & Payment Method -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="billingTitle">Itemized Billing</h2>
+          <span class="badge success">All Payments Accepted</span>
+        </div>
+        <div class="bill-row">
+          <span id="billItemLabel">Cart Items (2 orders)</span>
+          <span id="billSubtotal">RM 2,055.00</span>
+        </div>
+
+        <div class="bill-row">
+          <span>Agent Commission (5% included)</span>
+          <span id="billCommission" style="color: var(--primary); font-weight: 600;">RM 102.75</span>
+        </div>
+        <div class="bill-row total">
+          <span>Total Amount</span>
+          <span id="billTotal">RM 2,070.00</span>
+        </div>
+
+        <div class="field" id="customerPaymentWrap" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);">
+          <label for="customerPayMethod">Pay Using Your Own Account</label>
+          <select id="customerPayMethod" class="input" style="margin-bottom: 8px;">
+            <option value="qr">QR Pay (DuitNow / Bank / TNG QR)</option>
+            <option value="fpx">Bank Account &amp; Online Banking (All Malaysia Banks)</option>
+            <option value="ewallet">Touch 'n Go (TNG eWallet) &amp; Online Accounts</option>
+            <option value="card">Debit / Credit Card (Saved &amp; Add Card)</option>
+            <option value="crypto">Cryptocurrency (USDT, BTC, ETH, BNB, SOL)</option>
+          </select>
+
+          <!-- QR Pay Display Box (Driven by Admin QR Settings) -->
+          <div id="checkoutQrBox" style="text-align:center; padding:14px; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border); margin-bottom:10px;">
+            <div style="font-size:13px; font-weight:700; margin-bottom:8px;" id="checkoutQrTitle">Scan to Pay · DuitNow / Bank QR</div>
+            <img id="checkoutQrImg" alt="Payment QR Code" style="width:148px; height:148px; border-radius:12px; background:#ffffff; padding:6px; border:1px solid var(--border); object-fit:contain;" />
+            <div style="font-size:13px; font-weight:700; margin-top:8px;" id="checkoutQrMerchant">SEBA GHOR · Maybank QR</div>
+            <div style="font-size:12px; color:var(--muted);" id="checkoutQrRef">ID: DN-884120 · Pay exact Total Amount</div>
+          </div>
+          <!-- Bank Account & All Malaysia Banks Section -->
+          <div id="customerBankWrap" class="hidden" style="padding:12px; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border); margin-top:6px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <strong style="font-size:13px;">Your Bank Accounts (All Malaysia Banks)</strong>
+              <button type="button" class="btn-secondary" id="btnToggleAddBank" style="min-height:32px; padding:0 10px; font-size:12px;">+ Add Bank</button>
+            </div>
+            <div id="savedBanksList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
+
+            <div id="addBankForm" class="hidden" style="padding-top:10px; border-top:1px solid var(--border);">
+              <div class="field">
+                <label for="newBankName">Select Malaysia Bank</label>
+                <select id="newBankName" class="input">
+                  <option value="Maybank (Maybank2u)">Maybank (Maybank2u)</option>
+                  <option value="CIMB Bank (CIMB Clicks)">CIMB Bank (CIMB Clicks)</option>
+                  <option value="Public Bank (PBe)">Public Bank (PBe)</option>
+                  <option value="RHB Bank (RHB Now)">RHB Bank (RHB Now)</option>
+                  <option value="Hong Leong Bank (HLB Connect)">Hong Leong Bank (HLB Connect)</option>
+                  <option value="AmBank (AmOnline)">AmBank (AmOnline)</option>
+                  <option value="Bank Islam (BIMB)">Bank Islam (BIMB)</option>
+                  <option value="Bank Rakyat (iRakyat)">Bank Rakyat (iRakyat)</option>
+                  <option value="BSN (myBSN)">BSN (Bank Simpanan Nasional)</option>
+                  <option value="Affin Bank">Affin Bank</option>
+                  <option value="Alliance Bank">Alliance Bank</option>
+                  <option value="OCBC Bank Malaysia">OCBC Bank Malaysia</option>
+                  <option value="UOB Malaysia">UOB Malaysia</option>
+                  <option value="HSBC Bank Malaysia">HSBC Bank Malaysia</option>
+                  <option value="Standard Chartered Malaysia">Standard Chartered Malaysia</option>
+                  <option value="Bank Muamalat">Bank Muamalat</option>
+                  <option value="Agrobank">Agrobank</option>
+                  <option value="GXBank (Digital Bank)">GXBank (Digital Bank)</option>
+                  <option value="AEON Bank (Digital Bank)">AEON Bank (Digital Bank)</option>
+                  <option value="Boost Bank">Boost Bank</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="newBankHolder">Account Holder Name</label>
+                <input id="newBankHolder" class="input" type="text" placeholder="e.g., Amirul Hakim" />
+              </div>
+              <div class="field">
+                <label for="newBankAccNo">Bank Account Number</label>
+                <input id="newBankAccNo" class="input" type="text" placeholder="e.g., 1642 8890 4821" />
+              </div>
+              <button type="button" class="btn-primary" id="btnSaveUserBank" style="width:100%; min-height:42px; font-size:14px;">
+                Save Bank Account
+              </button>
+            </div>
+          </div>
+
+          <!-- Touch 'n Go (TNG eWallet) & Online Accounts Section -->
+          <div id="customerTngWrap" class="hidden" style="padding:12px; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border); margin-top:6px;">
+            <strong style="font-size:13px; display:block; margin-bottom:8px;">Touch 'n Go (TNG) &amp; Online Wallets</strong>
+            <div class="field">
+              <label for="tngProvider">Select Online Wallet</label>
+              <select id="tngProvider" class="input">
+                <option value="Touch 'n Go eWallet (TNG)">Touch 'n Go eWallet (TNG)</option>
+                <option value="GrabPay Malaysia">GrabPay Malaysia</option>
+                <option value="Boost eWallet">Boost eWallet</option>
+                <option value="ShopeePay Malaysia">ShopeePay Malaysia</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="tngAccountPhone">Registered Phone / Wallet ID</label>
+              <input id="tngAccountPhone" class="input" type="text" value="+60 12-345 6789" placeholder="Enter TNG / eWallet phone number" />
+            </div>
+          </div>
+
+          <!-- Cryptocurrency Payment Section -->
+          <div id="customerCryptoWrap" class="hidden" style="padding:12px; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border); margin-top:6px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <strong style="font-size:13px;">Cryptocurrency Payment</strong>
+              <span class="badge" id="cryptoEstBadge">≈ 25.84 USDT</span>
+            </div>
+            <div class="field">
+              <label for="cryptoCoin">Select Coin &amp; Network</label>
+              <select id="cryptoCoin" class="input">
+                <option value="USDT-TRC20">USDT (TRC20 · Tron)</option>
+                <option value="USDT-ERC20">USDT (ERC20 · Ethereum)</option>
+                <option value="BTC">Bitcoin (BTC)</option>
+                <option value="ETH">Ethereum (ETH)</option>
+                <option value="BNB">BNB (BEP20)</option>
+                <option value="SOL">Solana (SOL)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cryptoDepositAddr">Deposit Wallet Address</label>
+              <div style="display:flex; gap:8px;">
+                <input id="cryptoDepositAddr" class="input" type="text" value="TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE" readonly style="font-size:12px;" />
+                <button type="button" class="btn-secondary" id="btnCopyCryptoAddr" style="white-space:nowrap;">Copy</button>
+              </div>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="cryptoTxRef">Transaction Hash / Sender Wallet (Optional)</label>
+              <input id="cryptoTxRef" class="input" type="text" placeholder="Paste TxID after sending" />
+            </div>
+          </div>
+
+          <!-- User Payment Cards (Select Saved Card or Add New Card) -->
+          <div id="customerCardWrap" class="hidden" style="padding:12px; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border); margin-top:6px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <strong style="font-size:13px;" id="savedCardsTitle">Your Payment Cards</strong>
+              <button type="button" class="btn-secondary" id="btnToggleAddCard" style="min-height:32px; padding:0 10px; font-size:12px;">+ Add Card</button>
+            </div>
+            <div id="savedCardsList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
+
+            <div id="addCardForm" class="hidden" style="padding-top:10px; border-top:1px solid var(--border);">
+              <div class="field">
+                <label for="newCardHolder">Cardholder Name</label>
+                <input id="newCardHolder" class="input" type="text" placeholder="e.g., Md. Rahman Hossain" />
+              </div>
+              <div class="field">
+                <label for="newCardNumber">Card Number</label>
+                <input id="newCardNumber" class="input" type="text" maxlength="19" placeholder="4532 1234 5678 9010" />
+              </div>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px;">
+                <div class="field" style="margin:0;">
+                  <label for="newCardExpiry">Expiry (MM/YY)</label>
+                  <input id="newCardExpiry" class="input" type="text" maxlength="5" placeholder="08/28" />
+                </div>
+                <div class="field" style="margin:0;">
+                  <label for="newCardCvv">CVV</label>
+                  <input id="newCardCvv" class="input" type="password" maxlength="4" placeholder="123" />
+                </div>
+              </div>
+              <button type="button" class="btn-primary" id="btnSaveUserCard" style="width:100%; min-height:42px; font-size:14px;">
+                Save Card for Payment
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <label class="toggle-row" id="walletPayToggleWrap" for="useWalletToggle">
+          <div>
+            <div style="font-size: 14px; font-weight: 700;">Pay with Agent Wallet Balance</div>
+            <div style="font-size: 12px; color: var(--muted);" id="walletAvailInline">Available: RM 1,280.00</div>
+          </div>
+          <input type="checkbox" id="useWalletToggle" style="width: 22px; height: 22px; accent-color: var(--primary);" />
+        </label>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnPlaceOrder" style="width: 100%; margin-top: 4px;">
+        Pay &amp; Place Order
+      </button>
+    </section>
+
+  <!-- Sticky Bottom Action Bar (Buyer Flow) -->
+  <div class="sticky-bar" id="stickyOrderBar">
+    <div class="sticky-inner">
+      <div>
+        <div style="font-size: 12px; color: var(--muted);" id="stickyTotalLabel">Total Due</div>
+        <div style="font-size: 18px; font-weight: 800;" id="stickyTotal">RM 2,070.00</div>
+      </div>
+      <button type="button" class="btn-primary" id="btnGoCheckout">
+        Delivery &amp; Payment →
+      </button>
+    </div>
+  </div>
+
+  <!-- Bank Withdrawal Modal -->
+  <div class="modal-backdrop" id="withdrawModal">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <h3 class="card-title">Withdraw to Verified Bank</h3>
+        <button type="button" class="icon-btn" id="btnCloseWithdraw">✕</button>
+      </div>
+      <div class="field">
+        <label>KYC-Locked Bank Account</label>
+        <input class="input" type="text" value="Maybank · **** 4821 (Amirul Hakim)" readonly />
+      </div>
+      <div class="field">
+        <label for="withdrawAmount">Amount (MYR / RM)</label>
+        <input class="input" id="withdrawAmount" type="number" min="10" step="1" value="200" />
+      </div>
+      <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+        <button type="button" class="chip" data-pct="0.25">25%</button>
+        <button type="button" class="chip" data-pct="0.5">50%</button>
+        <button type="button" class="chip" data-pct="1">Max</button>
+      </div>
+      <button type="button" class="btn-primary" id="btnConfirmWithdraw" style="width: 100%;">
+        Confirm Bank Withdrawal
+      </button>
+    </div>
+  </div>
+
+  <!-- Google + Phone 2FA Verification Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <h3 class="card-title">Profile &amp; 2-Step Verification</h3>
+        <button type="button" class="icon-btn" id="btnCloseAuth">✕</button>
+      </div>
+      <div class="field">
+        <label>Gmail / Google Account</label>
+        <input class="input" type="email" id="profileEmail" value="amirul.hakim@gmail.com" />
+      </div>
+      <div class="field">
+        <label>Phone Number (2FA OTP)</label>
+        <input class="input" type="tel" id="profilePhone" value="+60 12-345 6789" />
+      </div>
+      <button type="button" class="btn-primary" id="btnSaveProfile" style="width: 100%;">
+        Save &amp; Verify 2FA
+      </button>
+    </div>
+  </div>
+
+  <!-- Referral Share & QR Modal -->
+  <div class="modal-backdrop" id="refModal">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <h3 class="card-title">Share Agent Referral Link</h3>
+        <button type="button" class="icon-btn" id="btnCloseRef">✕</button>
+      </div>
+      <div style="text-align: center; padding: 10px 0 14px;">
+        <svg width="132" height="132" viewBox="0 0 132 132" style="background:#ffffff; padding:8px; border-radius:12px; border:1px solid var(--border);" aria-label="Agent QR Code">
+          <rect x="8" y="8" width="32" height="32" fill="#0f2a3d" rx="4"/>
+          <rect x="14" y="14" width="20" height="20" fill="#ffffff" rx="2"/>
+          <rect x="19" y="19" width="10" height="10" fill="#0f766e"/>
+          <rect x="92" y="8" width="32" height="32" fill="#0f2a3d" rx="4"/>
+          <rect x="98" y="14" width="20" height="20" fill="#ffffff" rx="2"/>
+          <rect x="103" y="19" width="10" height="10" fill="#0f766e"/>
+          <rect x="8" y="92" width="32" height="32" fill="#0f2a3d" rx="4"/>
+          <rect x="14" y="98" width="20" height="20" fill="#ffffff" rx="2"/>
+          <rect x="19" y="103" width="10" height="10" fill="#0f766e"/>
+          <rect x="52" y="12" width="10" height="10" fill="#0f2a3d"/>
+          <rect x="68" y="12" width="12" height="12" fill="#0f766e"/>
+          <rect x="52" y="34" width="28" height="10" fill="#0f2a3d"/>
+          <rect x="12" y="54" width="24" height="10" fill="#0f766e"/>
+          <rect x="48" y="54" width="28" height="24" fill="#0f2a3d" rx="4"/>
+          <rect x="88" y="54" width="32" height="12" fill="#0f766e"/>
+          <rect x="52" y="92" width="14" height="28" fill="#0f2a3d"/>
+          <rect x="76" y="88" width="16" height="14" fill="#0f766e"/>
+          <rect x="98" y="98" width="22" height="22" fill="#0f2a3d"/>
+        </svg>
+        <div style="font-size: 13px; color: var(--muted); margin-top: 8px;">
+          Customers scanning this QR or opening your link are auto-bound to <strong>@amirul_agent</strong>.
+        </div>
+      </div>
+      <div class="field">
+        <label for="refInviteMsg">Invite Message</label>
+        <textarea id="refInviteMsg" class="textarea" style="min-height: 64px;">Join SEBA GHOR with my verified agent link to submit your visa order: https://sebaghor.my/join?ref=amirul_agent</textarea>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button type="button" class="btn-secondary" id="btnCopyModalMsg">Copy Invite</button>
+        <button type="button" class="btn-primary" id="btnModalSimJoin">Open Referral Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Agent Support Chat Modal -->
+  <div class="modal-backdrop" id="supportModal">
+    <div class="modal-sheet">
+      <div class="card-header" style="margin-bottom: 8px;">
+        <div>
+          <h3 class="card-title" id="supportModalTitle">Live Agent Support</h3>
+          <div style="font-size: 12px; color: var(--success); display:flex; align-items:center; gap:5px;">
+            <span class="online-dot"></span>
+            <span id="supportAgentStatus">Amirul H. (@amirul_agent) · Online Now</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseSupport">✕</button>
+      </div>
+
+      <div class="filter-chips" id="supportQuickChips" style="margin-bottom: 8px;">
+        <button type="button" class="chip" data-msg="Where is my order status?">Order Status</button>
+        <button type="button" class="chip" data-msg="Help with FOMEMA biodata photo">FOMEMA Help</button>
+        <button type="button" class="chip" data-msg="How to pay by QR / Bank?">Payment Help</button>
+      </div>
+
+      <div class="chat-box" id="supportChatBox"></div>
+
+      <div style="display: flex; gap: 8px;">
+        <input id="supportInput" class="input" type="text" placeholder="Type message to live agent..." style="min-height: 44px;" />
+        <button type="button" class="btn-primary" id="btnSendSupport" style="min-height: 44px; white-space: nowrap;">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Gate Modal -->
+  <div class="modal-backdrop" id="adminPinModal">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <h3 class="card-title">Admin Panel Access</h3>
+        <button type="button" class="icon-btn" id="btnCloseAdminPin">✕</button>
+      </div>
+      <div style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+        Restricted to system administrators only. Enter Admin PIN (Demo: <strong>1234</strong>).
+      </div>
+      <div class="field">
+        <label for="adminPinInput">Admin PIN</label>
+        <input id="adminPinInput" class="input" type="password" value="1234" maxlength="6" placeholder="1234" />
+      </div>
+      <button type="button" class="btn-primary" id="btnUnlockAdmin" style="width:100%;">
+        Unlock Admin Panel
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Vietnam & Philippines = RM 65.00; all other countries = RM 50.00
+    const COUNTRIES = [
+      { id: 'bd', name: 'Bangladesh', flag: '🇧🇩', price: 50.00, note: 'Standard service' },
+      { id: 'id', name: 'Indonesia', flag: '🇮🇩', price: 50.00, note: 'Standard service' },
+      { id: 'vn', name: 'Vietnam', flag: '🇻🇳', price: 65.00, note: 'Standard service' },
+      { id: 'ph', name: 'Philippines', flag: '🇵🇭', price: 65.00, note: 'Standard service' },
+      { id: 'np', name: 'Nepal', flag: '🇳🇵', price: 50.00, note: 'Standard service' },
+      { id: 'mm', name: 'Myanmar', flag: '🇲🇲', price: 50.00, note: 'Standard service' },
+      { id: 'in', name: 'India', flag: '🇮🇳', price: 50.00, note: 'Standard service' },
+      { id: 'pk', name: 'Pakistan', flag: '🇵🇰', price: 50.00, note: 'Standard service' },
+      { id: 'th', name: 'Thailand', flag: '🇹🇭', price: 50.00, note: 'Standard service' },
+      { id: 'kh', name: 'Cambodia', flag: '🇰🇭', price: 50.00, note: 'Standard service' },
+      { id: 'lk', name: 'Sri Lanka', flag: '🇱🇰', price: 50.00, note: 'Standard service' }
+    ];
+
+
+    function getFlagSvg(id) {
+      const wrap = (inner) => `<svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+      switch (id) {
+        case 'bd':
+          return wrap('<rect width="30" height="20" fill="#006a4e"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/>');
+        case 'id':
+          return wrap('<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#ffffff"/>');
+        case 'vn':
+          return wrap('<rect width="30" height="20" fill="#da251d"/><polygon points="15,4 16.8,9.2 22.3,9.2 17.8,12.4 19.5,17.6 15,14.4 10.5,17.6 12.2,12.4 7.7,9.2 13.2,9.2" fill="#ffff00"/>');
+        case 'ph':
+          return wrap('<rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><polygon points="0,0 13,10 0,20" fill="#ffffff"/><circle cx="5" cy="10" r="2.6" fill="#fcd116"/>');
+        case 'np':
+          return wrap('<rect width="30" height="20" fill="#f1f5f9"/><polygon points="4,2 22,10 10,10 24,18 4,18" fill="#dc143c" stroke="#003893" stroke-width="1.5"/><circle cx="9" cy="14" r="2" fill="#ffffff"/>');
+        case 'mm':
+          return wrap('<rect width="30" height="6.7" fill="#fecb00"/><rect y="6.7" width="30" height="6.7" fill="#34b233"/><rect y="13.3" width="30" height="6.7" fill="#ea2839"/><polygon points="15,4 16.6,8.5 21.4,8.5 17.5,11.3 19,15.8 15,13 11,15.8 12.5,11.3 8.6,8.5 13.4,8.5" fill="#ffffff"/>');
+        case 'in':
+          return wrap('<rect width="30" height="6.7" fill="#ff9933"/><rect y="6.7" width="30" height="6.7" fill="#ffffff"/><rect y="13.3" width="30" height="6.7" fill="#138808"/><circle cx="15" cy="10" r="2.5" fill="none" stroke="#000080" stroke-width="1"/>');
+        case 'pk':
+          return wrap('<rect width="8" height="20" fill="#ffffff"/><rect x="8" width="22" height="20" fill="#01411c"/><circle cx="19" cy="10" r="4.5" fill="#ffffff"/><circle cx="20.4" cy="9.2" r="3.6" fill="#01411c"/><polygon points="21.5,7 22.2,8.8 24,8.8 22.5,9.8 23.1,11.5 21.5,10.5 19.9,11.5 20.5,9.8 19,8.8 20.8,8.8" fill="#ffffff"/>');
+        case 'th':
+          return wrap('<rect width="30" height="20" fill="#a51931"/><rect y="3.3" width="30" height="13.4" fill="#ffffff"/><rect y="6.6" width="30" height="6.8" fill="#2d2a4a"/>');
+        case 'kh':
+          return wrap('<rect width="30" height="20" fill="#032ea1"/><rect y="5" width="30" height="10" fill="#e00025"/><polygon points="11,13 15,7 19,13" fill="#ffffff"/>');
+        case 'lk':
+          return wrap('<rect width="30" height="20" fill="#ffbe29"/><rect x="2" y="2" width="4.5" height="16" fill="#00534e"/><rect x="6.5" y="2" width="4.5" height="16" fill="#eb7400"/><rect x="13" y="2" width="15" height="16" fill="#8d153a"/><rect x="17" y="7" width="7" height="6" rx="1" fill="#ffbe29"/>');
+        default:
+          return wrap('<rect width="30" height="20" fill="#cbd5e1"/>');
+      }
+    }
+
+    const MILESTONES = [
+      { key: 'confirmed', label: 'Order Confirmed', sub: 'Escrow payment & passport details verified' },
+      { key: 'packed', label: 'Packed & Ready', sub: 'Orders processed & matched to photos' },
+      { key: 'shipped', label: 'Shipped', sub: 'Documents dispatched to delivery address' },
+      { key: 'delivered', label: 'Delivered', sub: 'Buyer confirmed · Commission cleared' }
+    ];
+
+    function makeSampleSvg(color, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="${color}"/><circle cx="60" cy="46" r="18" fill="#ffffff"/><rect x="30" y="76" width="60" height="12" rx="6" fill="#ffffff"/><text x="60" y="108" font-size="11" text-anchor="middle" fill="#ffffff" font-family="sans-serif">${label}</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    
+    function makeDefaultPaymentQr() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" fill="#ffffff"/><rect x="12" y="12" width="40" height="40" fill="#0f172a" rx="4"/><rect x="20" y="20" width="24" height="24" fill="#ffffff" rx="2"/><rect x="26" y="26" width="12" height="12" fill="#2563eb"/><rect x="108" y="12" width="40" height="40" fill="#0f172a" rx="4"/><rect x="116" y="20" width="24" height="24" fill="#ffffff" rx="2"/><rect x="122" y="26" width="12" height="12" fill="#2563eb"/><rect x="12" y="108" width="40" height="40" fill="#0f172a" rx="4"/><rect x="20" y="116" width="24" height="24" fill="#ffffff" rx="2"/><rect x="26" y="122" width="12" height="12" fill="#2563eb"/><rect x="64" y="16" width="12" height="12" fill="#0f172a"/><rect x="84" y="16" width="14" height="14" fill="#2563eb"/><rect x="64" y="40" width="32" height="12" fill="#0f172a"/><rect x="16" y="68" width="28" height="12" fill="#2563eb"/><rect x="58" y="64" width="40" height="32" fill="#0f172a" rx="4"/><rect x="68" y="74" width="20" height="12" fill="#ffffff"/><rect x="108" y="68" width="38" height="14" fill="#2563eb"/><rect x="64" y="112" width="16" height="34" fill="#0f172a"/><rect x="92" y="108" width="20" height="16" fill="#2563eb"/><rect x="118" y="118" width="28" height="28" fill="#0f172a"/></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+    const DEFAULT_PAY_QR = makeDefaultPaymentQr();
+
+    const DEFAULT_PHOTO_1 = makeSampleSvg('#2563eb', 'PERSON');
+    const DEFAULT_PHOTO_2 = makeSampleSvg('#059669', 'FOMEMA');
+
+    const state = {
+      theme: 'auto',
+      lang: 'en',
+      guideOpen: true,
+      userRole: 'agent', // 'agent' | 'guest_referral' | 'customer'
+      activeTab: 'guide',
+      selectedCountryId: 'vn',
+      countrySearch: '',
+      countryPriceFilter: 'all',
+      deliveryFee: 0,
+      photo1Ready: true,
+      photo2Ready: true,
+      scanApproved: true,
+      adminQrImg: DEFAULT_PAY_QR,
+      adminQrMerchant: 'SEBA GHOR · Maybank QR',
+      adminQrRef: 'DN-884120',
+      supportMessages: [
+        { sender: 'agent', text: 'Hi! I am Amirul, your verified agent. Ask me anything about your order, FOMEMA photo, or payment.' }
+      ],
+      selectedBankId: 1,
+      savedBanks: [
+        { id: 1, bank: 'Maybank (Maybank2u)', last4: '4821', holder: 'Amirul Hakim' }
+      ],
+      selectedCardId: 1,
+      savedCards: [
+        { id: 1, brand: 'Visa', last4: '4242', holder: 'Amirul Hakim', expiry: '08/28' }
+      ],
+      currentPhoto1Data: DEFAULT_PHOTO_1,
+      currentPhoto1Name: 'person_photo_1.webp',
+      currentPhoto2Data: DEFAULT_PHOTO_2,
+      currentPhoto2Name: 'fomema_biodata_2.webp',
+      useWallet: false,
+      availableBalance: 1280.00,
+      pendingBalance: 340.00,
+      lifetimeEarned: 4920.00,
+      verifiedBuyers: 38,
+      cart: [
+        {
+          uid: 101,
+          countryId: 'bd',
+          countryName: 'Bangladesh',
+          flag: '🇧🇩',
+          price: 50.00,
+          name: 'Md. Rahman Hossain',
+          passport: 'A09482715',
+          dob: '1994-05-14',
+          address: 'No. 18, Jalan Bukit Bintang, 55100 Kuala Lumpur',
+          photoData: DEFAULT_PHOTO_1,
+          photoName: 'rahman_passport.webp',
+          photo2Data: DEFAULT_PHOTO_2,
+          photo2Name: 'rahman_visa.webp'
+        },
+        {
+          uid: 102,
+          countryId: 'vn',
+          countryName: 'Vietnam',
+          flag: '🇻🇳',
+          price: 65.00,
+          name: 'Nguyen Van Minh',
+          passport: 'C8821049',
+          dob: '1992-11-03',
+          address: 'Lot 12, Jalan Klang Lama, 58100 Kuala Lumpur',
+          photoData: DEFAULT_PHOTO_2,
+          photoName: 'minh_passport.webp',
+          photo2Data: DEFAULT_PHOTO_1,
+          photo2Name: 'minh_visa.webp'
+        }
+      ],
+      adminSubTab: 'live',
+      liveOnlineCount: 3,
+      allOrders: [
+        {
+          id: 'SG-4092',
+          label: '2 Visa Orders (BD, VN)',
+          customer: 'Md. Rahman Hossain',
+          payment: 'QR Pay (DN-884120)',
+          total: 115.00,
+          address: 'No. 18, Jalan Bukit Bintang, 55100 Kuala Lumpur',
+          stageIndex: 2
+        },
+        {
+          id: 'SG-4088',
+          label: 'Indonesia · Standard × 1',
+          customer: 'Farah Nabila',
+          payment: 'Maybank2u •••• 4821',
+          total: 50.00,
+          address: 'Lot 9, Subang Jaya, 47500 Selangor',
+          stageIndex: 3
+        }
+      ],
+      customerRecords: [
+        { name: 'Md. Rahman Hossain', passport: 'A09482715', country: 'Bangladesh', dob: '1994-05-14', email: 'rahman.h@gmail.com', phone: '+60 12-345 6789', docs: 'Person Photo + FOMEMA ✓' },
+        { name: 'Nguyen Van Minh', passport: 'C8821049', country: 'Vietnam', dob: '1992-11-03', email: 'minh.vn@gmail.com', phone: '+60 11-223 4455', docs: 'Person Photo + FOMEMA ✓' }
+      ],
+      liveEvents: [
+        { id: 1, time: 'Just now', title: 'Customer Login: Md. Rahman Hossain', detail: 'Verified Gmail + 2FA via @amirul_agent', type: 'login' },
+        { id: 2, time: '4m ago', title: 'Payment Received: RM 115.00', detail: 'Order #SG-4092 · QR Pay (DN-884120)', type: 'payment' }
+      ],
+      activeOrder: {
+        id: 'SG-4092',
+        label: '2 Visa Orders (BD, VN)',
+        applicant: 'Batch Order · 2 Applicants',
+        total: 115.00,
+        commission: 5.75,
+        stageIndex: 2,
+        commissionReleased: false
+      },
+      ledgerFilter: 'all',
+      ledger: [
+        { id: 1, type: 'commission', title: 'Order #SG-4088 Cleared', meta: 'Indonesia + Nepal · Delivered', amount: 5.00, status: 'Available' },
+        { id: 2, type: 'commission', title: 'Order #SG-4092 Pending', meta: 'Vietnam + Bangladesh · Shipped', amount: 5.75, status: 'Pending' },
+        { id: 3, type: 'withdraw', title: 'Bank Payout (Maybank ****4821)', meta: 'Instant Transfer', amount: -300.00, status: 'Completed' },
+        { id: 4, type: 'spend', title: 'Reinvested in Order #SG-4079', meta: 'Philippines Order · Paid from Wallet', amount: -80.00, status: 'Paid' }
+      ]
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function formatMoney(n) {
+      return 'RM ' + Math.abs(n).toFixed(2);
+    }
+
+    function detectCartConflicts() {
+      const conflicts = [];
+      const conflictUids = new Set();
+
+      for (let i = 0; i < state.cart.length; i++) {
+        for (let j = i + 1; j < state.cart.length; j++) {
+          const a = state.cart[i];
+          const b = state.cart[j];
+          const samePassport = a.passport.trim().toUpperCase() === b.passport.trim().toUpperCase();
+          const sameName = a.name.trim().toLowerCase() === b.name.trim().toLowerCase();
+          const diffPhoto = a.photoData !== b.photoData || a.photoName !== b.photoName || a.photo2Data !== b.photo2Data || a.photo2Name !== b.photo2Name;
+
+          if (samePassport && sameName && diffPhoto) {
+            conflicts.push(`Item #${i + 1} & #${j + 1}: Same Name (${a.name}) and Passport (${a.passport.toUpperCase()}) with DIFFERENT attached pictures.`);
+            conflictUids.add(a.uid);
+            conflictUids.add(b.uid);
+          } else if (samePassport && diffPhoto) {
+            conflicts.push(`Item #${i + 1} & #${j + 1}: Same Passport (${a.passport.toUpperCase()}) used with different name/picture.`);
+            conflictUids.add(a.uid);
+            conflictUids.add(b.uid);
+          } else if (samePassport) {
+            conflicts.push(`Item #${i + 1} & #${j + 1}: Duplicate Passport (${a.passport.toUpperCase()}) in cart.`);
+            conflictUids.add(a.uid);
+            conflictUids.add(b.uid);
+          } else if (sameName && a.dob === b.dob) {
+            conflicts.push(`Item #${i + 1} & #${j + 1}: Same Name (${a.name}) & Date of Birth (${a.dob}) found.`);
+            conflictUids.add(a.uid);
+            conflictUids.add(b.uid);
+          }
+        }
+      }
+      return { conflicts, conflictUids };
+    }
+
+    function renderMenu() {
+      const grid = $('menuGrid');
+      const q = state.countrySearch.trim().toLowerCase();
+      const filtered = COUNTRIES.filter((c) => {
+        const matchesText = !q || c.name.toLowerCase().includes(q);
+        const matchesPrice = state.countryPriceFilter === 'all' || c.price === Number(state.countryPriceFilter);
+        return matchesText && matchesPrice;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 16px; color: var(--muted); font-size: 14px;">No country found for "${state.countrySearch}". Try clearing the search or filter.</div>`;
+      } else {
+        grid.innerHTML = filtered.map((c) => {
+          const selected = c.id === state.selectedCountryId ? 'selected' : '';
+          return `
+            <button type="button" class="menu-item ${selected}" data-country-id="${c.id}">
+              <div class="menu-item-head">${getFlagSvg(c.id)}<span class="menu-item-name">${c.name}</span></div>
+              <div class="menu-item-price" style="color: var(--primary); font-weight: 700;">RM ${c.price.toFixed(2)} / order</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">${c.note}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      grid.querySelectorAll('[data-country-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedCountryId = btn.dataset.countryId;
+          renderMenu();
+        });
+      });
+
+      const select = $('countryName');
+      select.innerHTML = COUNTRIES.map((c) =>
+        `<option value="${c.id}" ${c.id === state.selectedCountryId ? 'selected' : ''}>${c.name} (RM ${c.price.toFixed(2)})</option>`
+      ).join('');
+    }
+
+    function renderCart() {
+      const { conflicts, conflictUids } = detectCartConflicts();
+
+      // Render Duplicate & Photo Check Card
+      const badge = $('cartCheckBadge');
+      const alertBox = $('cartCheckAlert');
+      if (state.cart.length === 0) {
+        badge.textContent = 'Empty Cart';
+        badge.className = 'badge';
+        alertBox.className = 'alert-box ok';
+        alertBox.textContent = 'Add applicants to your cart to automatically scan for duplicate details or mismatched photos.';
+      } else if (conflicts.length > 0) {
+        badge.textContent = `${conflicts.length} Alert${conflicts.length > 1 ? 's' : ''}`;
+        badge.className = 'badge warn';
+        alertBox.className = 'alert-box warn';
+        alertBox.innerHTML = `<strong>Duplicate / Mismatch Detected:</strong><ul style="margin:6px 0 0 18px; padding:0;">${conflicts.map((c) => `<li>${c}</li>`).join('')}</ul>`;
+      } else {
+        badge.textContent = 'All Unique ✓';
+        badge.className = 'badge success';
+        alertBox.className = 'alert-box ok';
+        alertBox.textContent = `Checked ${state.cart.length} cart item(s): no duplicate passport numbers, names, or mismatched pictures found.`;
+      }
+
+      // Render Cart Items
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price, 0);
+      $('cartCount').textContent = state.cart.length;
+      $('cartSubtotalBadge').textContent = `RM ${subtotal.toFixed(2)}`;
+
+      const list = $('cartList');
+      if (state.cart.length === 0) {
+        list.innerHTML = `<div style="font-size: 13px; color: var(--muted); text-align: center; padding: 12px;">Your cart is empty. Fill out applicant details above and tap "+ Add Applicant to Cart".</div>`;
+        return;
+      }
+
+      list.innerHTML = state.cart.map((item, idx) => {
+        const isConflict = conflictUids.has(item.uid);
+        return `
+          <div class="cart-item ${isConflict ? 'conflict' : ''}">
+            <div style="display:flex; flex-direction:column; gap:4px; flex-shrink:0;">
+              <img src="${item.photoData}" class="cart-thumb" alt="${item.name} doc 1" />
+              <img src="${item.photo2Data || item.photoData}" class="cart-thumb" alt="${item.name} doc 2" />
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 14px; font-weight: 700; display:flex; align-items:center; gap:6px;"><span>#${idx + 1} ·</span> ${getFlagSvg(item.countryId)} <span>${item.countryName} — RM ${item.price.toFixed(2)}</span></div>
+              <div style="font-size: 13px; font-weight: 600;">${item.name} (${item.passport})</div>
+              <div style="font-size: 12px; color: var(--muted);">DOB: ${item.dob} · Docs: ${item.photoName} + ${item.photo2Name || "doc2"}</div>
+              
+              ${isConflict ? `<div style="font-size: 11px; font-weight: 700; color: var(--warn); margin-top: 3px;">⚠ Check duplicate / photo conflict</div>` : ''}
+            </div>
+            <button type="button" class="btn-sm" data-remove-uid="${item.uid}">Remove</button>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-remove-uid]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const uid = Number(btn.dataset.removeUid);
+          state.cart = state.cart.filter((i) => i.uid !== uid);
+          // Referral Link Copy, QR Modal & Customer Join Simulation
+    function copyTextSafe(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(okMsg);
+    }
+
+    function simulateCustomerJoin() {
+      state.verifiedBuyers += 1;
+      state.liveOnlineCount += 1;
+      state.liveEvents.unshift({
+        id: Date.now(),
+        time: 'Just now',
+        title: `LIVE LOGIN: ${name}`,
+        detail: `${email} (${phone}) joined via @amirul_agent`,
+        type: 'login'
+      });
+      state.ledger.unshift({
+        id: Date.now(),
+        type: 'commission',
+        title: 'New Customer Joined via Referral',
+        meta: 'Bound to @amirul_agent · Ready to order',
+        amount: 0.00,
+        status: 'Onboarded'
+      });
+      renderWallet();
+      showToast(`New customer joined! Total verified buyers: ${state.verifiedBuyers}`);
+    }
+
+    $('btnCopyRefLink').addEventListener('click', () => {
+      copyTextSafe($('referralLinkInput').value, 'Referral link copied to clipboard!');
+    });
+    $('btnOpenRefModal').addEventListener('click', () => $('refModal').classList.add('open'));
+    $('btnQuickShareRef').addEventListener('click', () => $('refModal').classList.add('open'));
+    $('btnCloseRef').addEventListener('click', () => $('refModal').classList.remove('open'));
+    $('btnCopyModalMsg').addEventListener('click', () => {
+      copyTextSafe($('refInviteMsg').value, 'Invite message & link copied!');
+    });
+    state.joinGmailVerified = false;
+    state.joinOtpSent = false;
+
+    function openReferralJoinPage() {
+      $('refModal').classList.remove('open');
+      state.userRole = 'guest_referral';
+      state.joinGmailVerified = false;
+      state.joinOtpSent = false;
+      $('joinFullName').value = '';
+      $('joinGmail').value = '';
+      $('joinPhone').value = '';
+      $('joinOtp').value = '';
+      $('otpFieldWrap').classList.add('hidden');
+      $('btnVerifyGmail').textContent = 'Verify Gmail';
+      $('btnSendOtp').textContent = 'Send OTP';
+      $('gmailVerifyStatus').textContent = 'Must be a valid @gmail.com address';
+      $('gmailVerifyStatus').style.color = 'var(--muted)';
+      $('joinStepBadge').textContent = 'Step 1 of 2';
+      switchTab('join');
+      showToast('New user view: Sign in via agent link');
+    }
+
+    $('btnBackToAgent').addEventListener('click', () => {
+      state.userRole = 'agent';
+      switchTab('wallet');
+      showToast('Switched back to Agent View');
+    });
+
+    $('btnOpenRefPage').addEventListener('click', openReferralJoinPage);
+    $('btnModalSimJoin').addEventListener('click', openReferralJoinPage);
+
+    $('btnVerifyGmail').addEventListener('click', () => {
+      const email = $('joinGmail').value.trim().toLowerCase();
+      if (!email.endsWith('@gmail.com')) {
+        showToast('Please enter a valid @gmail.com address');
+        return;
+      }
+      state.joinGmailVerified = true;
+      $('gmailVerifyStatus').textContent = '✓ Gmail verified';
+      $('gmailVerifyStatus').style.color = 'var(--success)';
+      $('btnVerifyGmail').textContent = 'Verified ✓';
+      $('joinStepBadge').textContent = 'Step 2 of 2';
+      showToast('Gmail verified! Now verify phone OTP.');
+    });
+
+    $('btnSendOtp').addEventListener('click', () => {
+      const phone = $('joinPhone').value.trim();
+      if (phone.length < 7) {
+        showToast('Enter a valid phone number');
+        return;
+      }
+      state.joinOtpSent = true;
+      $('otpFieldWrap').classList.remove('hidden');
+      $('joinOtp').value = '123456';
+      $('btnSendOtp').textContent = 'OTP Sent ✓';
+      showToast('2FA OTP sent (demo code: 123456)');
+    });
+
+    $('btnCompleteJoin').addEventListener('click', () => {
+      const name = $('joinFullName').value.trim();
+      const email = $('joinGmail').value.trim();
+      const phone = $('joinPhone').value.trim();
+      const otp = $('joinOtp').value.trim();
+
+      if (!name) {
+        showToast('Please enter your full name');
+        return;
+      }
+      if (!state.joinGmailVerified) {
+        showToast('Please verify your @gmail.com account first');
+        return;
+      }
+      if (!state.joinOtpSent || otp.length < 4) {
+        showToast('Please send and enter your 2FA phone OTP');
+        return;
+      }
+
+      // Bind customer & update wallet + profile
+      state.verifiedBuyers += 1;
+      $('profileEmail').value = email;
+      $('profilePhone').value = phone;
+      $('applicantName').value = name;
+      state.ledger.unshift({
+        id: Date.now(),
+        type: 'commission',
+        title: `New Customer Joined: ${name}`,
+        meta: `Via @amirul_agent referral · ${email}`,
+        amount: 0.00,
+        status: 'Verified'
+      });
+
+      state.userRole = 'customer';
+      $('btnOpenAdmin').addEventListener('click', () => {
+      $('adminPinModal').classList.add('open');
+    });
+    $('btnCloseAdminPin').addEventListener('click', () => {
+      $('adminPinModal').classList.remove('open');
+    });
+    $('btnUnlockAdmin').addEventListener('click', () => {
+      if ($('adminPinInput').value.trim() !== '1234') {
+        showToast('Invalid Admin PIN (Demo: 1234)');
+        return;
+      }
+      $('adminPinModal').classList.remove('open');
+      renderAdminPanel();
+      switchTab('admin');
+      showToast('Admin Panel unlocked');
+    });
+    $('btnExitAdmin').addEventListener('click', () => {
+      switchTab('wallet');
+    });
+    $('adminSubTabs').querySelectorAll('[data-adm]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        state.adminSubTab = chip.dataset.adm;
+        $('adminSubTabs').querySelectorAll('[data-adm]').forEach((c) => c.classList.toggle('active', c === chip));
+        renderAdminPanel();
+      });
+    });
+
+    renderAll();
+      switchTab('guide');
+      showToast(`Welcome ${name}! Please review the User Guide first.`);
+    });
+
+    renderAll();
+          showToast('Item removed from cart');
+        });
+      });
+    }
+
+    function renderBilling() {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price, 0);
+      const delivery = state.cart.length > 0 ? state.deliveryFee : 0;
+      const commission = +(subtotal * 0.05).toFixed(2);
+      const total = subtotal + delivery;
+
+      $('billItemLabel').textContent = `Cart Items (${state.cart.length} order${state.cart.length === 1 ? '' : 's'})`;
+      $('billSubtotal').textContent = `RM ${subtotal.toFixed(2)}`;
+            $('billCommission').textContent = `RM ${commission.toFixed(2)}`;
+      $('billTotal').textContent = `RM ${total.toFixed(2)}`;
+      $('stickyTotal').textContent = `RM ${total.toFixed(2)}`;
+      $('walletAvailInline').textContent = `Available: RM ${state.availableBalance.toFixed(2)}`;
+      $('useWalletToggle').checked = state.useWallet;
+      $('btnPlaceOrder').disabled = state.cart.length === 0;
+      $('btnGoCheckout').disabled = state.cart.length === 0;
+      $('checkoutQrImg').src = state.adminQrImg;
+      $('checkoutQrMerchant').textContent = state.adminQrMerchant;
+      $('checkoutQrRef').textContent = `ID: ${state.adminQrRef} · Pay exact RM ${total.toFixed(2)}`;
+      $('adminQrPreview').src = state.adminQrImg;
+    }
+
+    function renderMilestones() {
+      const ord = state.activeOrder;
+      $('trackOrderId').textContent = `Order #${ord.id}`;
+      $('trackOrderSummary').textContent = `${ord.label} · ${ord.applicant} · RM ${ord.total.toFixed(2)}`;
+      $('trackStatusBadge').textContent = MILESTONES[ord.stageIndex].label;
+      $('trackStatusBadge').className = ord.stageIndex === 3 ? 'badge success' : 'badge warn';
+
+      $('milestoneList').innerHTML = MILESTONES.map((m, idx) => {
+        let cls = 'milestone';
+        let mark = idx + 1;
+        if (idx < ord.stageIndex || (idx === 3 && ord.stageIndex === 3)) {
+          cls += ' done';
+          mark = '✓';
+        } else if (idx === ord.stageIndex) {
+          cls += ' current';
+        }
+        return `
+          <div class="${cls}">
+            <div class="milestone-dot">${mark}</div>
+            <div>
+              <div style="font-size: 14px; font-weight: 700;">${m.label}</div>
+              <div style="font-size: 12px; color: var(--muted);">${m.sub}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const btn = $('btnAdvanceStage');
+      if (ord.stageIndex >= 3) {
+        btn.textContent = 'Order Delivered (Commission Cleared ✓)';
+        btn.disabled = true;
+      } else {
+        btn.textContent = `Mark as "${MILESTONES[ord.stageIndex + 1].label}"`;
+        btn.disabled = false;
+      }
+    }
+
+    function renderWallet() {
+      $('kpiAvailable').textContent = `RM ${state.availableBalance.toFixed(2)}`;
+      $('kpiPending').textContent = `RM ${state.pendingBalance.toFixed(2)}`;
+      $('kpiLifetime').textContent = `RM ${state.lifetimeEarned.toFixed(2)}`;
+      $('kpiBuyers').textContent = state.verifiedBuyers;
+
+      const filtered = state.ledger.filter((entry) =>
+        state.ledgerFilter === 'all' ? true : entry.type === state.ledgerFilter
+      );
+
+      $('ledgerList').innerHTML = filtered.map((entry) => {
+        const sign = entry.amount >= 0 ? '+' : '−';
+        const color = entry.amount >= 0 ? 'var(--success)' : 'var(--text)';
+        return `
+          <div class="ledger-item">
+            <div>
+              <div style="font-size: 14px; font-weight: 700;">${entry.title}</div>
+              <div style="font-size: 12px; color: var(--muted);">${entry.meta}</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 14px; font-weight: 800; color: ${color};">${sign}${formatMoney(entry.amount)}</div>
+              <div style="font-size: 11px; color: var(--muted);">${entry.status}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyRoleUI() {
+      const isGuestRef = state.userRole === 'guest_referral';
+      const isCustomer = state.userRole === 'customer';
+      const isAgent = state.userRole === 'agent';
+
+      $('mainNavTabs').classList.toggle('hidden', isGuestRef);
+      $('mainNavTabs').style.gridTemplateColumns = isCustomer ? 'repeat(3, 1fr)' : 'repeat(4, 1fr)';
+      $('tabWallet').classList.toggle('hidden', !isAgent);
+      $('btnBackToAgent').classList.toggle('hidden', isAgent);
+      $('btnQuickShareRef').classList.toggle('hidden', !isAgent);
+      $('walletPayToggleWrap').classList.toggle('hidden', !isAgent);
+      $('btnOpenAdmin').classList.toggle('hidden', !isAgent);
+      if (!isAgent) {
+        state.useWallet = false;
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      applyRoleUI();
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      $('view-guide').classList.toggle('hidden', tab !== 'guide');
+      $('view-order').classList.toggle('hidden', tab !== 'order');
+      $('view-checkout').classList.toggle('hidden', tab !== 'checkout');
+      $('view-track').classList.toggle('hidden', tab !== 'track');
+      $('view-wallet').classList.toggle('hidden', tab !== 'wallet');
+      $('view-join').classList.toggle('hidden', tab !== 'join');
+      $('view-admin').classList.toggle('hidden', tab !== 'admin');
+      $('stickyOrderBar').classList.toggle('hidden', tab !== 'order');
+    }
+
+
+    const I18N = {
+      en: {
+        langBtn: 'বাংলা',
+        brandSub: 'Malaysia Visa Service · System Theme',
+        tabGuide: '1. User Guide',
+        tabOrder: '2. Place Order',
+        tabTrack: '3. Order Status',
+        tabWallet: '4. Agent Wallet',
+        guideTitle: 'How to Order (User Guide)',
+        startOrdering: 'Start Ordering →',
+        guideHide: 'Hide',
+        guideShow: 'Show',
+        g1t: '1. Select Country',
+        g1d: 'Pick the country card (Vietnam & Philippines RM 65, others RM 50).',
+        g2t: '2. Photo & Details',
+        g2d: 'Attach Person Photo (1) & FOMEMA Biodata Page (2), plus Name, Passport, Country & DOB.',
+        g3t: '3. Check Cart Alerts',
+        g3d: 'Add multiple people to cart; auto-check flags duplicate or photo conflicts.',
+        g4t: '4. Delivery & Pay',
+        g4d: 'Tap Delivery & Payment to enter address and pay from your own account.',
+        selectCountryTitle: 'Select Country',
+        searchPlaceholder: 'Search country (e.g., Vietnam, Bangladesh, Nepal)...',
+        attachPhotoTitle: 'Document Photos (2 Photos)',
+        applicantTitle: 'Applicant Details',
+        addToCart: '+ Add Applicant to Cart',
+        clearBtn: 'Clear',
+        cartCheckTitle: 'Auto Cart Duplicate & Photo Check',
+        goCheckout: 'Delivery & Payment →',
+        stickyTotalLabel: 'Total Due',
+        deliveryTitle: 'Delivery Address',
+        billingTitle: 'Itemized Billing',
+        backToCart: '← Back to Cart',
+        placeOrder: 'Pay & Place Order',
+        inviteTitle: 'Invite Customers (Referral Link)',
+        activityTitle: 'Wallet Activity & Insights',
+        reinvest: 'Order with Wallet',
+        withdraw: 'Withdraw to Bank',
+        joinTitle: 'Create New Customer Account',
+        completeJoin: 'Verify 2FA & Enter Marketplace',
+        milestones: [
+          { label: 'Order Confirmed', sub: 'Payment & passport details verified' },
+          { label: 'Packed & Ready', sub: 'Orders processed & matched to photos' },
+          { label: 'Shipped', sub: 'Documents dispatched to delivery address' },
+          { label: 'Delivered', sub: 'Buyer confirmed · Commission cleared' }
+        ]
+      },
+      bn: {
+        langBtn: 'English',
+        brandSub: 'মালয়েশিয়া ভিসা সার্ভিস · সহজ সিস্টেম থিম',
+        tabGuide: '১. ব্যবহারবিধি',
+        tabOrder: '২. অর্ডার করুন',
+        tabTrack: '৩. অর্ডার স্ট্যাটাস',
+        tabWallet: '৪. এজেন্ট ওয়ালেট',
+        guideTitle: 'অর্ডার করার নিয়ম (ব্যবহারবিধি)',
+        startOrdering: 'অর্ডার শুরু করুন →',
+        guideHide: 'লুকান',
+        guideShow: 'দেখুন',
+        g1t: '১. দেশ নির্বাচন করুন',
+        g1d: 'দেশের কার্ড বেছে নিন (ভিয়েতনাম ও ফিলিপাইন RM 65, অন্যান্য দেশ RM 50)।',
+        g2t: '২. ছবি ও তথ্য দিন',
+        g2d: 'ব্যক্তির ছবি (১) ও FOMEMA বায়োডাটা পেজ (২) দিন এবং নাম, পাসপোর্ট, দেশ ও জন্ম তারিখ লিখুন।',
+        g3t: '৩. কার্ট চেক করুন',
+        g3d: 'একাধিক ব্যক্তির তথ্য কার্টে যোগ করুন; একই পাসপোর্ট বা ভিন্ন ছবি হলে সতর্কবার্তা দেখাবে।',
+        g4t: '৪. ঠিকানা ও পেমেন্ট',
+        g4d: 'Delivery & Payment বাটনে ট্যাপ করে ডেলিভারি ঠিকানা দিন এবং নিজের একাউন্ট থেকে পেমেন্ট করুন।',
+        selectCountryTitle: 'দেশ নির্বাচন করুন',
+        searchPlaceholder: 'দেশ খুঁজুন (যেমন: Vietnam, Bangladesh, Nepal)...',
+        attachPhotoTitle: 'ডকুমেন্টের ছবি (২টি ছবি)',
+        applicantTitle: 'আবেদনকারীর তথ্য',
+        addToCart: '+ কার্টে যোগ করুন',
+        clearBtn: 'মুছুন',
+        cartCheckTitle: 'অটো কার্ট ডুপ্লিকেট ও ছবি চেক',
+        goCheckout: 'ডেলিভারি ও পেমেন্ট →',
+        stickyTotalLabel: 'মোট পরিশোধযোগ্য',
+        deliveryTitle: 'ডেলিভারি ঠিকানা',
+        billingTitle: 'বিস্তারিত বিলিং',
+        backToCart: '← কার্টে ফিরে যান',
+        placeOrder: 'পেমেন্ট ও অর্ডার সম্পন্ন করুন',
+        inviteTitle: 'নতুন কাস্টমার আমন্ত্রণ (রেফারেল লিংক)',
+        activityTitle: 'ওয়ালেট এক্টিভিটি ও বিবরণ',
+        reinvest: 'ওয়ালেট দিয়ে অর্ডার',
+        withdraw: 'ব্যাংকে উত্তোলন',
+        joinTitle: 'নতুন কাস্টমার একাউন্ট তৈরি করুন',
+        completeJoin: '২-স্টেপ ভেরিফাই ও মার্কেটপ্লেসে প্রবেশ',
+        milestones: [
+          { label: 'অর্ডার নিশ্চিত হয়েছে', sub: 'পেমেন্ট এবং পাসপোর্টের তথ্য যাচাই সম্পন্ন' },
+          { label: 'প্রস্তুত হচ্ছে', sub: 'ছবি ও তথ্যের সাথে অর্ডার মিলানো হয়েছে' },
+          { label: 'পাঠানো হয়েছে (Shipped)', sub: 'ডকুমেন্ট ডেলিভারি ঠিকানায় পাঠানো হয়েছে' },
+          { label: 'ডেলিভারি সম্পন্ন', sub: 'ক্রেতা গ্রহণ করেছেন · কমিশন যুক্ত হয়েছে' }
+        ]
+      }
+    };
+
+    function applyLanguage() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang === 'bn' ? 'bn' : 'en';
+      $('btnLangToggle').textContent = t.langBtn;
+      $('brandTitle').textContent = state.lang === 'bn' ? 'সেবা ঘর (SEBA GHOR)' : 'SEBA GHOR';
+      $('brandSub').textContent = t.brandSub;
+      $('tabGuideBtn').textContent = t.tabGuide;
+      $('tabOrderBtn').textContent = t.tabOrder;
+      $('tabTrackBtn').textContent = t.tabTrack;
+      $('tabWallet').textContent = t.tabWallet;
+      $('guideTitle').textContent = t.guideTitle;
+      $('btnStartOrdering').textContent = t.startOrdering;
+      $('btnGuideEn').classList.toggle('active', state.lang === 'en');
+      $('btnGuideBn').classList.toggle('active', state.lang === 'bn');
+      $('gStep1Title').textContent = t.g1t;
+      $('gStep1Desc').textContent = t.g1d;
+      $('gStep2Title').textContent = t.g2t;
+      $('gStep2Desc').textContent = t.g2d;
+      $('gStep3Title').textContent = t.g3t;
+      $('gStep3Desc').textContent = t.g3d;
+      $('gStep4Title').textContent = t.g4t;
+      $('gStep4Desc').textContent = t.g4d;
+      $('selectCountryTitle').textContent = t.selectCountryTitle;
+      $('countrySearchInput').placeholder = t.searchPlaceholder;
+      $('attachPhotoTitle').textContent = t.attachPhotoTitle;
+      $('photo1Label').textContent = state.lang === 'bn' ? 'ছবি ১ · শুধুমাত্র ব্যক্তির ছবি' : 'Photo 1 · Person Photo Only';
+      $('photo1Sub').textContent = state.lang === 'bn' ? 'শুধুমাত্র ব্যক্তির পোর্ট্রেট / পাসপোর্ট সাইজ ছবি দিন' : 'Accepts portrait / headshot photo of the person';
+      $('photo2Label').textContent = state.lang === 'bn' ? 'ছবি ২ · ব্যক্তির FOMEMA বায়োডাটা পেজ' : 'Photo 2 · Person FOMEMA Biodata Page';
+      $('photo2Sub').textContent = state.lang === 'bn' ? 'শুধুমাত্র FOMEMA মেডিকেল বায়োডাটা পেজ দিন' : 'Accepts FOMEMA medical biodata page only';
+      $('applicantTitle').textContent = t.applicantTitle;
+      $('btnAddToCart').textContent = t.addToCart;
+      $('btnClearForm').textContent = t.clearBtn;
+      $('cartCheckTitle').textContent = t.cartCheckTitle;
+      $('btnGoCheckout').textContent = t.goCheckout;
+      $('stickyTotalLabel').textContent = t.stickyTotalLabel;
+      $('deliveryTitle').textContent = t.deliveryTitle;
+      $('billingTitle').textContent = t.billingTitle;
+      $('btnBackToCart').textContent = t.backToCart;
+      $('btnPlaceOrder').textContent = t.placeOrder;
+      $('inviteTitle').textContent = t.inviteTitle;
+      $('activityTitle').textContent = t.activityTitle;
+      $('btnReinvestOrder').textContent = t.reinvest;
+      $('btnOpenWithdraw').textContent = t.withdraw;
+      $('joinTitle').textContent = t.joinTitle;
+      $('btnCompleteJoin').textContent = t.completeJoin;
+
+      MILESTONES.forEach((m, i) => {
+        m.label = t.milestones[i].label;
+        m.sub = t.milestones[i].sub;
+      });
+    }
+
+
+    let _scanTimer = null;
+    function runAutoDocumentScan(withDelay = false) {
+      const name = $('applicantName').value.trim();
+      const passport = $('passportNumber').value.trim();
+      const dob = $('applicantDob').value.trim();
+      const country = COUNTRIES.find((c) => c.id === state.selectedCountryId);
+
+      const box = $('photoScanBox');
+      const badge = $('photoScanBadge');
+      const title = $('photoScanTitle');
+      const detail = $('photoScanDetail');
+      const isBn = state.lang === 'bn';
+
+      const evaluate = () => {
+        const missing = [];
+        if (!state.photo1Ready) missing.push(isBn ? 'ছবি ১ (ব্যক্তির ছবি)' : 'Photo 1 (Person Photo)');
+        if (!state.photo2Ready) missing.push(isBn ? 'ছবি ২ (FOMEMA বায়োডাটা পেজ)' : 'Photo 2 (FOMEMA Biodata Page)');
+        if (name.length < 2) missing.push(isBn ? 'পূর্ণ নাম' : 'Full Name');
+        if (!/^[A-Za-z0-9]{6,}$/.test(passport)) missing.push(isBn ? 'সঠিক পাসপোর্ট নম্বর (৬+ অক্ষর)' : 'Valid Passport No. (6+ chars)');
+        if (!dob) missing.push(isBn ? 'জন্ম তারিখ' : 'Date of Birth');
+
+        if (missing.length === 0) {
+          state.scanApproved = true;
+          box.className = 'alert-box ok';
+          title.textContent = isBn ? 'অটো স্ক্যান ও তথ্য যাচাই সম্পন্ন' : 'Auto Document Scan & Match';
+          badge.className = 'badge success';
+          badge.textContent = isBn ? 'পরবর্তী ধাপের জন্য অনুমোদিত ✓' : 'Approved for Next ✓';
+          detail.textContent = isBn
+            ? `ব্যক্তির ছবি ও FOMEMA বায়োডাটা পেজ স্ক্যান সম্পন্ন · ${name} (${passport.toUpperCase()}, ${country.name}) এর তথ্যের সাথে মিলেছে।`
+            : `Person Photo & FOMEMA Biodata Page scanned · Matched with ${name} (${passport.toUpperCase()}, ${country.name}, DOB ${dob}).`;
+          $('btnAddToCart').disabled = false;
+        } else {
+          state.scanApproved = false;
+          box.className = 'alert-box warn';
+          title.textContent = isBn ? 'অটো স্ক্যান ও তথ্য যাচাই' : 'Auto Document Scan & Match';
+          badge.className = 'badge warn';
+          badge.textContent = isBn ? 'অপেক্ষমান' : 'Pending Match';
+          detail.textContent = (isBn ? 'প্রয়োজন: ' : 'Required before approval: ') + missing.join(', ');
+          $('btnAddToCart').disabled = true;
+        }
+      };
+
+      clearTimeout(_scanTimer);
+      if (withDelay) {
+        box.className = 'alert-box warn';
+        badge.className = 'badge warn';
+        badge.textContent = isBn ? 'স্ক্যান হচ্ছে...' : 'Scanning...';
+        detail.textContent = isBn ? 'ডকুমেন্ট ও তথ্য মিলিয়ে দেখা হচ্ছে...' : 'Scanning uploaded photos and matching applicant inputs...';
+        $('btnAddToCart').disabled = true;
+        _scanTimer = setTimeout(evaluate, 420);
+      } else {
+        evaluate();
+      }
+    }
+
+
+    function renderSavedCards() {
+      const list = $('savedCardsList');
+      list.innerHTML = state.savedCards.map((c) => {
+        const active = c.id === state.selectedCardId;
+        return `
+          <button type="button" class="menu-item ${active ? 'selected' : ''}" data-card-id="${c.id}" style="min-height:54px; padding:10px 12px; flex-direction:row; align-items:center;">
+            <div>
+              <div style="font-size:13px; font-weight:700;">${c.brand} •••• ${c.last4}</div>
+              <div style="font-size:11px; color:var(--muted);">${c.holder} · Exp ${c.expiry}</div>
+            </div>
+            <span class="badge ${active ? 'success' : ''}">${active ? 'Selected' : 'Use'}</span>
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-card-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedCardId = Number(btn.dataset.cardId);
+          renderSavedCards();
+        });
+      });
+    }
+
+
+    const CRYPTO_META = {
+      'USDT-TRC20': { rateRm: 4.45, unit: 'USDT', addr: 'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE' },
+      'USDT-ERC20': { rateRm: 4.45, unit: 'USDT', addr: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F' },
+      'BTC': { rateRm: 410000, unit: 'BTC', addr: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh' },
+      'ETH': { rateRm: 15200, unit: 'ETH', addr: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F' },
+      'BNB': { rateRm: 2950, unit: 'BNB', addr: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F' },
+      'SOL': { rateRm: 890, unit: 'SOL', addr: '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU' }
+    };
+
+    function renderSavedBanks() {
+      const list = $('savedBanksList');
+      list.innerHTML = state.savedBanks.map((b) => {
+        const active = b.id === state.selectedBankId;
+        return `
+          <button type="button" class="menu-item ${active ? 'selected' : ''}" data-bank-id="${b.id}" style="min-height:54px; padding:10px 12px; flex-direction:row; align-items:center;">
+            <div>
+              <div style="font-size:13px; font-weight:700;">${b.bank}</div>
+              <div style="font-size:11px; color:var(--muted);">${b.holder} · Acc •••• ${b.last4}</div>
+            </div>
+            <span class="badge ${active ? 'success' : ''}">${active ? 'Selected' : 'Use'}</span>
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-bank-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedBankId = Number(btn.dataset.bankId);
+          renderSavedBanks();
+        });
+      });
+    }
+
+    function updateCryptoEstimate() {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price, 0);
+      const coinKey = $('cryptoCoin').value;
+      const meta = CRYPTO_META[coinKey];
+      const decimals = meta.unit === 'USDT' ? 2 : 5;
+      $('cryptoEstBadge').textContent = `≈ ${(subtotal / meta.rateRm).toFixed(decimals)} ${meta.unit}`;
+      $('cryptoDepositAddr').value = meta.addr;
+    }
+
+
+    function renderSupportChat() {
+      const box = $('supportChatBox');
+      const isBn = state.lang === 'bn';
+      $('supportModalTitle').textContent = isBn ? 'লাইভ এজেন্ট সাপোর্ট' : 'Live Agent Support';
+      $('supportAgentStatus').textContent = isBn ? 'আমিরুল (এজেন্ট) · এখন অনলাইনে আছেন' : 'Amirul H. (@amirul_agent) · Online Now';
+      $('supportInput').placeholder = isBn ? 'এজেন্টকে মেসেজ লিখুন...' : 'Type message to live agent...';
+      $('btnSendSupport').textContent = isBn ? 'পাঠান' : 'Send';
+
+      box.innerHTML = state.supportMessages.map((m) =>
+        `<div class="chat-msg ${m.sender}">${m.text}</div>`
+      ).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendSupportMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      state.supportMessages.push({ sender: 'user', text: clean });
+      $('supportInput').value = '';
+      renderSupportChat();
+
+      setTimeout(() => {
+        const isBn = state.lang === 'bn';
+        const lower = clean.toLowerCase();
+        let reply = isBn
+          ? `ধন্যবাদ! আমি আপনার "${clean}" বিষয়টি দেখছি। অর্ডার #${state.activeOrder.id} এখন প্রসেসিংয়ে আছে।`
+          : `Got it! I'm checking "${clean}" for you right now. Your order #${state.activeOrder.id} is active and tracked.`;
+        if (lower.includes('fomema') || lower.includes('photo')) {
+          reply = isBn
+            ? 'ছবি ১-এ ব্যক্তির স্পষ্ট ছবি এবং ছবি ২-এ FOMEMA বায়োডাটা পেজ দিন—অটো স্ক্যান সাথে সাথেই যাচাই করবে।'
+            : 'Please upload a clear portrait in Photo 1 and the FOMEMA biodata page in Photo 2—our auto-scan will approve it right away.';
+        } else if (lower.includes('pay') || lower.includes('qr') || lower.includes('bank')) {
+          reply = isBn
+            ? 'চেকআউট পেজে QR Pay, বাংলাদেশের/মালয়েশিয়ার যেকোনো ব্যাংক, TNG, কার্ড বা ক্রিপ্টো দিয়ে পেমেন্ট করতে পারবেন।'
+            : 'You can pay on the Checkout page via DuitNow QR Pay, any Malaysia bank account, TNG eWallet, Card, or Crypto.';
+        }
+        state.supportMessages.push({ sender: 'agent', text: reply });
+        renderSupportChat();
+      }, 550);
+    }
+
+    $('btnOpenSupport').addEventListener('click', () => {
+      renderSupportChat();
+      $('supportModal').classList.add('open');
+    });
+    $('btnCloseSupport').addEventListener('click', () => $('supportModal').classList.remove('open'));
+    $('btnSendSupport').addEventListener('click', () => sendSupportMessage($('supportInput').value));
+    $('supportInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendSupportMessage($('supportInput').value);
+    });
+    $('supportQuickChips').querySelectorAll('[data-msg]').forEach((chip) => {
+      chip.addEventListener('click', () => sendSupportMessage(chip.dataset.msg));
+    });
+
+
+    function renderAdminPanel() {
+      const totalRev = state.allOrders.reduce((s, o) => s + o.total, 0);
+      const pendingDeliv = state.allOrders.filter((o) => o.stageIndex < 3).length;
+
+      $('admTotalPayments').textContent = `RM ${totalRev.toFixed(2)}`;
+      $('admTotalOrders').textContent = state.allOrders.length;
+      $('admPendingDeliveries').textContent = pendingDeliv;
+      $('admLiveUsers').textContent = state.liveOnlineCount;
+
+      ['live', 'orders', 'customers', 'banks'].forEach((k) => {
+        $(`admPanel-${k}`).classList.toggle('hidden', state.adminSubTab !== k);
+      });
+
+      // Live Feed
+      $('admLiveFeed').innerHTML = state.liveEvents.map((ev) => `
+        <div class="ledger-item">
+          <div>
+            <div style="font-size:13px; font-weight:700;">${ev.title}</div>
+            <div style="font-size:12px; color:var(--muted);">${ev.time} · ${ev.detail}</div>
+          </div>
+          <button type="button" class="btn-secondary" data-adm-goto="orders" style="min-height:32px; padding:0 10px; font-size:12px;">Manage</button>
+        </div>
+      `).join('');
+
+      $('admLiveFeed').querySelectorAll('[data-adm-goto]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.adminSubTab = 'orders';
+          $('adminSubTabs').querySelectorAll('[data-adm]').forEach((c) => c.classList.toggle('active', c.dataset.adm === 'orders'));
+          renderAdminPanel();
+        });
+      });
+
+      // All Orders & Delivery Control
+      $('admOrdersList').innerHTML = state.allOrders.map((ord) => {
+        const st = MILESTONES[ord.stageIndex].label;
+        const done = ord.stageIndex >= 3;
+        return `
+          <div class="cart-item" style="flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+              <strong style="font-size:14px;">#${ord.id} · ${ord.customer}</strong>
+              <span class="badge ${done ? 'success' : 'warn'}">${st}</span>
+            </div>
+            <div style="font-size:12px; color:var(--muted);">
+              ${ord.label} · <strong>RM ${ord.total.toFixed(2)}</strong> · ${ord.payment}
+            </div>
+            <div style="font-size:12px; color:var(--muted);">Delivery: ${ord.address}</div>
+            <div style="display:flex; gap:8px; width:100%;">
+              <button type="button" class="btn-primary" data-adm-adv="${ord.id}" style="min-height:36px; font-size:12px; flex:1;" ${done ? 'disabled' : ''}>
+                ${done ? 'Delivered ✓' : 'Advance Delivery Step'}
+              </button>
+              <button type="button" class="btn-secondary" data-adm-chat="${ord.customer}" style="min-height:36px; font-size:12px;">
+                Message
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      $('admOrdersList').querySelectorAll('[data-adm-adv]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ord = state.allOrders.find((o) => o.id === btn.dataset.admAdv);
+          if (ord && ord.stageIndex < 3) {
+            ord.stageIndex += 1;
+            if (ord.id === state.activeOrder.id) {
+              state.activeOrder.stageIndex = ord.stageIndex;
+              if (ord.stageIndex === 3 && !state.activeOrder.commissionReleased) {
+                state.activeOrder.commissionReleased = true;
+                state.pendingBalance = Math.max(0, +(state.pendingBalance - state.activeOrder.commission).toFixed(2));
+                state.availableBalance = +(state.availableBalance + state.activeOrder.commission).toFixed(2);
+                state.lifetimeEarned = +(state.lifetimeEarned + state.activeOrder.commission).toFixed(2);
+              }
+            }
+            state.liveEvents.unshift({
+              id: Date.now(),
+              time: 'Just now',
+              title: `Admin Updated #${ord.id}`,
+              detail: `Status set to ${MILESTONES[ord.stageIndex].label}`,
+              type: 'delivery'
+            });
+            renderAll();
+            showToast(`Order #${ord.id} -> ${MILESTONES[ord.stageIndex].label}`);
+          }
+        });
+      });
+
+      $('admOrdersList').querySelectorAll('[data-adm-chat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderSupportChat();
+          $('supportModal').classList.add('open');
+        });
+      });
+
+      // Customer Data Records
+      $('admCustomersList').innerHTML = state.customerRecords.map((c) => `
+        <div class="ledger-item" style="align-items:flex-start;">
+          <div>
+            <div style="font-size:14px; font-weight:700;">${c.name} (${c.country})</div>
+            <div style="font-size:12px; color:var(--muted);">Passport: <strong>${c.passport}</strong> · DOB: ${c.dob}</div>
+            <div style="font-size:12px; color:var(--muted);">${c.email} · ${c.phone}</div>
+          </div>
+          <span class="badge success">${c.docs}</span>
+        </div>
+      `).join('');
+
+      // Bank & Payment Details
+      $('admBanksList').innerHTML = `
+        <div class="ledger-item">
+          <div>
+            <div style="font-size:13px; font-weight:700;">Admin Payment QR (Active)</div>
+            <div style="font-size:12px; color:var(--muted);">${state.adminQrMerchant} · ID: ${state.adminQrRef}</div>
+          </div>
+          <span class="badge success">QR Active</span>
+        </div>
+        <div class="ledger-item">
+          <div>
+            <div style="font-size:13px; font-weight:700;">Agent Payout Bank (KYC)</div>
+            <div style="font-size:12px; color:var(--muted);">Maybank · **** 4821 (Amirul Hakim)</div>
+          </div>
+          <span class="badge">Verified</span>
+        </div>
+        ${state.savedBanks.map((b) => `
+          <div class="ledger-item">
+            <div>
+              <div style="font-size:13px; font-weight:700;">Customer Bank: ${b.bank}</div>
+              <div style="font-size:12px; color:var(--muted);">${b.holder} · Acc •••• ${b.last4}</div>
+            </div>
+            <span class="badge">Saved</span>
+          </div>
+        `).join('')}
+        ${state.savedCards.map((c) => `
+          <div class="ledger-item">
+            <div>
+              <div style="font-size:13px; font-weight:700;">Customer Card: ${c.brand} •••• ${c.last4}</div>
+              <div style="font-size:12px; color:var(--muted);">${c.holder} · Exp ${c.expiry}</div>
+            </div>
+            <span class="badge">Card</span>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderAll() {
+      renderAdminPanel();
+      renderSavedBanks();
+      updateCryptoEstimate();
+      renderSavedCards();
+      runAutoDocumentScan(false);
+      applyLanguage();
+      renderMenu();
+      renderCart();
+      renderBilling();
+      renderMilestones();
+      renderWallet();
+    }
+
+    // Tab navigation
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Country Search, Price Filter & Dropdown sync
+    $('countrySearchInput').addEventListener('input', (e) => {
+      state.countrySearch = e.target.value;
+      renderMenu();
+    });
+
+    $('countryPriceFilters').querySelectorAll('[data-price]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        state.countryPriceFilter = chip.dataset.price;
+        $('countryPriceFilters').querySelectorAll('[data-price]').forEach((c) => {
+          c.classList.toggle('active', c === chip);
+        });
+        renderMenu();
+      });
+    });
+
+    $('countryName').addEventListener('change', (e) => {
+      state.selectedCountryId = e.target.value;
+      renderMenu();
+    });
+
+    // Theme cycle (Auto -> Light -> Dark)
+    $('btnThemeToggle').addEventListener('click', () => {
+      const order = ['auto', 'light', 'dark'];
+      state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+      if (state.theme === 'auto') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', state.theme);
+      }
+      $('btnThemeToggle').textContent = `Theme: ${state.theme[0].toUpperCase() + state.theme.slice(1)}`;
+    });
+
+    // Client-side image compression preview for 2 Document Photos
+    function showCompressedPreview(slot, dataUrl, fileName, kbText) {
+      if (slot === 1) {
+        state.photo1Ready = true;
+        state.currentPhoto1Data = dataUrl;
+        state.currentPhoto1Name = fileName;
+      } else {
+        state.photo2Ready = true;
+        state.currentPhoto2Data = dataUrl;
+        state.currentPhoto2Name = fileName;
+      }
+      $(`photoPreviewImg${slot}`).src = dataUrl;
+      $(`photoFileName${slot}`).textContent = fileName;
+      $(`photoCompressInfo${slot}`).textContent = kbText;
+      $(`photoPreviewWrap${slot}`).classList.remove('hidden');
+      $('compressionBadge').textContent = '2 Photos Ready ✓';
+      $('compressionBadge').className = 'badge success';
+      runAutoDocumentScan(true);
+    }
+
+    function bindPhotoUpload(slot) {
+      $(`photoInput${slot}`).addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const fname = file.name.toLowerCase();
+        if (slot === 1 && (fname.includes('fomema') || fname.includes('biodata') || fname.includes('receipt'))) {
+          state.photo1Ready = false;
+          runAutoDocumentScan(false);
+          showToast(state.lang === 'bn' ? 'ছবি ১-এ শুধুমাত্র ব্যক্তির ছবি দিন (FOMEMA পেজ নয়)' : 'Photo 1 only accepts a Person Photo, not a FOMEMA page');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            if (slot === 1 && img.width > img.height * 1.45) {
+              state.photo1Ready = false;
+              runAutoDocumentScan(false);
+              showToast(state.lang === 'bn' ? 'ছবি ১-এ শুধুমাত্র ব্যক্তির পোর্ট্রেট ছবি গ্রহণযোগ্য' : 'Photo 1 only accepts a portrait Person Photo');
+              return;
+            }
+            const maxW = 600;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const compressed = canvas.toDataURL('image/jpeg', 0.78);
+            const approxKb = Math.max(12, Math.round((compressed.length * 0.75) / 1024));
+            const typeTag = slot === 1 ? 'Person Photo Verified' : 'FOMEMA Biodata Scanned';
+            showCompressedPreview(slot, compressed, file.name, `${typeTag} · ${approxKb} KB`);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    bindPhotoUpload(1);
+    bindPhotoUpload(2);
+
+    $('btnSamplePhoto1').addEventListener('click', () => {
+      const isAlt = state.currentPhoto1Name === 'person_alt_1.webp';
+      const altName = isAlt ? 'person_photo_1.webp' : 'person_alt_1.webp';
+      const dataUrl = makeSampleSvg(isAlt ? '#0f766e' : '#b45309', isAlt ? 'PERSON' : 'PERSON-2');
+      showCompressedPreview(1, dataUrl, altName, 'Compressed to 32 KB WebP · Ready');
+      showToast(`Photo 1 attached: ${altName}`);
+    });
+
+    $('btnSamplePhoto2').addEventListener('click', () => {
+      const isAlt = state.currentPhoto2Name === 'fomema_alt_2.webp';
+      const altName = isAlt ? 'fomema_biodata_2.webp' : 'fomema_alt_2.webp';
+      const dataUrl = makeSampleSvg(isAlt ? '#1d4ed8' : '#7c3aed', isAlt ? 'FOMEMA' : 'FOMEMA-2');
+      showCompressedPreview(2, dataUrl, altName, 'Compressed to 30 KB WebP · Ready');
+      showToast(`Photo 2 attached: ${altName}`);
+    });
+
+    // Add to Cart & Clear Form
+    $('btnAddToCart').addEventListener('click', () => {
+      const name = $('applicantName').value.trim();
+      const passport = $('passportNumber').value.trim();
+      const dob = $('applicantDob').value;
+
+      if (!name || !passport || !dob) {
+        showToast('Please fill Name, Passport Number, and Date of Birth');
+        return;
+      }
+
+      const country = COUNTRIES.find((c) => c.id === state.selectedCountryId);
+      state.cart.push({
+        uid: Date.now() + Math.floor(Math.random() * 1000),
+        countryId: country.id,
+        countryName: country.name,
+        flag: country.flag,
+        price: country.price,
+        name,
+        passport: passport.toUpperCase(),
+        dob,
+        photoData: state.currentPhoto1Data,
+        photoName: state.currentPhoto1Name,
+        photo2Data: state.currentPhoto2Data,
+        photo2Name: state.currentPhoto2Name
+      });
+
+      renderAll();
+      const { conflicts } = detectCartConflicts();
+      if (conflicts.length > 0) {
+        showToast('Added to cart — ⚠ Duplicate/photo alert triggered!');
+      } else {
+        showToast(`Added ${name} (${country.name} · RM ${country.price.toFixed(2)})`);
+      }
+    });
+
+        ['applicantName', 'passportNumber', 'applicantDob'].forEach((id) => {
+      $(id).addEventListener('input', () => runAutoDocumentScan(true));
+    });
+    $('countryName').addEventListener('change', () => runAutoDocumentScan(true));
+
+    $('btnClearForm').addEventListener('click', () => {
+      $('applicantName').value = '';
+      $('passportNumber').value = '';
+      $('applicantDob').value = '';
+      state.photo1Ready = false;
+      state.photo2Ready = false;
+      $('photoPreviewWrap1').classList.add('hidden');
+      $('photoPreviewWrap2').classList.add('hidden');
+      runAutoDocumentScan(false);
+      showToast('Form cleared for next applicant');
+    });
+
+    // Customer own-account payment method & Wallet payment toggle
+    $('customerPayMethod').addEventListener('change', (e) => {
+      const v = e.target.value;
+      $('checkoutQrBox').classList.toggle('hidden', v !== 'qr');
+      $('customerBankWrap').classList.toggle('hidden', v !== 'fpx');
+      $('customerTngWrap').classList.toggle('hidden', v !== 'ewallet');
+      $('customerCardWrap').classList.toggle('hidden', v !== 'card');
+      $('customerCryptoWrap').classList.toggle('hidden', v !== 'crypto');
+    });
+
+    $('btnToggleAddBank').addEventListener('click', () => {
+      $('addBankForm').classList.toggle('hidden');
+    });
+
+    $('btnSaveUserBank').addEventListener('click', () => {
+      const bank = $('newBankName').value;
+      const holder = $('newBankHolder').value.trim();
+      const acc = $('newBankAccNo').value.replace(/\D/g, '');
+      if (!holder || acc.length < 6) {
+        showToast('Enter account holder name and valid account number');
+        return;
+      }
+      const newBank = {
+        id: Date.now(),
+        bank,
+        last4: acc.slice(-4),
+        holder
+      };
+      state.savedBanks.push(newBank);
+      state.selectedBankId = newBank.id;
+      $('newBankHolder').value = '';
+      $('newBankAccNo').value = '';
+      $('addBankForm').classList.add('hidden');
+      renderSavedBanks();
+      showToast(`${bank} (•••• ${newBank.last4}) saved!`);
+    });
+
+    $('cryptoCoin').addEventListener('change', updateCryptoEstimate);
+    $('btnCopyCryptoAddr').addEventListener('click', () => {
+      copyTextSafe($('cryptoDepositAddr').value, 'Crypto deposit address copied!');
+    });
+
+    $('btnToggleAddCard').addEventListener('click', () => {
+      $('addCardForm').classList.toggle('hidden');
+    });
+
+    $('newCardNumber').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    $('newCardExpiry').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+      e.target.value = digits.length > 2 ? digits.slice(0, 2) + '/' + digits.slice(2) : digits;
+    });
+
+    $('btnSaveUserCard').addEventListener('click', () => {
+      const holder = $('newCardHolder').value.trim();
+      const digits = $('newCardNumber').value.replace(/\D/g, '');
+      const expiry = $('newCardExpiry').value.trim();
+      const cvv = $('newCardCvv').value.trim();
+
+      if (!holder || digits.length < 12 || expiry.length < 5 || cvv.length < 3) {
+        showToast('Please enter valid cardholder name, card number, expiry, and CVV');
+        return;
+      }
+
+      const brand = digits.startsWith('5') ? 'Mastercard' : 'Visa';
+      const newCard = {
+        id: Date.now(),
+        brand,
+        last4: digits.slice(-4),
+        holder,
+        expiry
+      };
+      state.savedCards.push(newCard);
+      state.selectedCardId = newCard.id;
+      $('newCardHolder').value = '';
+      $('newCardNumber').value = '';
+      $('newCardExpiry').value = '';
+      $('newCardCvv').value = '';
+      $('addCardForm').classList.add('hidden');
+      renderSavedCards();
+      showToast(`${brand} •••• ${newCard.last4} saved & selected!`);
+    });
+
+    $('adminQrUpload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.adminQrImg = ev.target.result;
+        $('adminQrPreview').src = state.adminQrImg;
+        $('checkoutQrImg').src = state.adminQrImg;
+        showToast('New QR image loaded — click Save & Update');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $('btnSaveAdminQr').addEventListener('click', () => {
+      const m = $('adminQrMerchantInput').value.trim();
+      const r = $('adminQrRefInput').value.trim();
+      if (!m || !r) {
+        showToast('Enter QR merchant name and reference ID');
+        return;
+      }
+      state.adminQrMerchant = m;
+      state.adminQrRef = r;
+      renderBilling();
+      showToast('Admin Payment QR updated for all customers!');
+    });
+
+    $('useWalletToggle').addEventListener('change', (e) => {
+      state.useWallet = e.target.checked;
+      $('customerPaymentWrap').style.opacity = state.useWallet ? '0.45' : '1';
+    });
+
+    $('btnGoCheckout').addEventListener('click', () => {
+      if (state.cart.length === 0) {
+        showToast('Add at least one item to cart first');
+        return;
+      }
+      switchTab('checkout');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    $('btnBackToCart').addEventListener('click', () => {
+      switchTab('order');
+    });
+
+    // Place Cart Order
+    $('btnPlaceOrder').addEventListener('click', () => {
+      if (state.cart.length === 0) {
+        showToast('Add at least one item to cart first');
+        return;
+      }
+      const deliveryAddr = $('deliveryAddress').value.trim();
+      if (!deliveryAddr) {
+        showToast('Please enter your delivery address');
+        return;
+      }
+
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price, 0);
+      const commission = +(subtotal * 0.05).toFixed(2);
+      const total = +(subtotal + state.deliveryFee).toFixed(2);
+      const countryCodes = [...new Set(state.cart.map((i) => i.countryId.toUpperCase()))].join(', ');
+      const count = state.cart.length;
+
+      if (state.useWallet) {
+        if (total > state.availableBalance) {
+          showToast('Insufficient wallet balance');
+          return;
+        }
+        state.availableBalance = +(state.availableBalance - total).toFixed(2);
+        state.ledger.unshift({
+          id: Date.now(),
+          type: 'spend',
+          title: `Wallet Batch Order #SG-${Math.floor(4100 + Math.random() * 800)}`,
+          meta: `${count} orders (${countryCodes})`,
+          amount: -total,
+          status: 'Paid'
+        });
+      }
+
+      const newId = 'SG-' + Math.floor(4100 + Math.random() * 899);
+      state.activeOrder = {
+        id: newId,
+        label: `${count} Visa Order${count > 1 ? 's' : ''} (${countryCodes})`,
+        applicant: `${state.cart[0].name}${count > 1 ? ` + ${count - 1} more` : ''}`,
+        total,
+        commission,
+        stageIndex: 0,
+        commissionReleased: false
+      };
+
+      state.pendingBalance = +(state.pendingBalance + commission).toFixed(2);
+      state.ledger.unshift({
+        id: Date.now() + 1,
+        type: 'commission',
+        title: `Order #${newId} Pending`,
+        meta: `${count} orders (${countryCodes})`,
+        amount: commission,
+        status: 'Pending'
+      });
+
+      state.cart.forEach((item) => {
+        state.customerRecords.unshift({
+          name: item.name,
+          passport: item.passport,
+          country: item.countryName,
+          dob: item.dob,
+          email: $('profileEmail').value,
+          phone: $('profilePhone').value,
+          docs: 'Person Photo + FOMEMA ✓'
+        });
+      });
+      state.allOrders.unshift({
+        id: newId,
+        label: state.activeOrder.label,
+        customer: state.cart[0].name,
+        payment: state.useWallet ? 'Agent Wallet' : $('customerPayMethod').options[$('customerPayMethod').selectedIndex].text,
+        total,
+        address: deliveryAddr,
+        stageIndex: 0
+      });
+      state.liveEvents.unshift({
+        id: Date.now(),
+        time: 'Just now',
+        title: `New Order #${newId} · RM ${total.toFixed(2)}`,
+        detail: `${state.cart[0].name} · ${deliveryAddr}`,
+        type: 'payment'
+      });
+      state.cart = [];
+      renderAll();
+      switchTab('track');
+      let payLabel = 'Agent Wallet';
+      if (!state.useWallet) {
+        const m = $('customerPayMethod').value;
+        if (m === 'qr') {
+          payLabel = `QR Pay (${state.adminQrRef})`;
+        } else if (m === 'fpx') {
+          const b = state.savedBanks.find(x => x.id === state.selectedBankId);
+          payLabel = b ? `${b.bank} •••• ${b.last4}` : 'Malaysia Bank';
+        } else if (m === 'ewallet') {
+          payLabel = $('tngProvider').value;
+        } else if (m === 'card') {
+          const c = state.savedCards.find(x => x.id === state.selectedCardId);
+          payLabel = c ? `${c.brand} •••• ${c.last4}` : 'Own Card';
+        } else if (m === 'crypto') {
+          payLabel = `Crypto (${$('cryptoCoin').value})`;
+        }
+      }
+      state.activeOrder.applicant += ` · Paid via ${payLabel}`;
+      renderMilestones();
+      showToast(`Order #${newId} paid via ${payLabel}!`);
+    });
+
+    // Advance Order Milestone
+    $('btnAdvanceStage').addEventListener('click', () => {
+      const ord = state.activeOrder;
+      if (ord.stageIndex < 3) {
+        ord.stageIndex += 1;
+        if (ord.stageIndex === 3 && !ord.commissionReleased) {
+          ord.commissionReleased = true;
+          state.pendingBalance = Math.max(0, +(state.pendingBalance - ord.commission).toFixed(2));
+          state.availableBalance = +(state.availableBalance + ord.commission).toFixed(2);
+          state.lifetimeEarned = +(state.lifetimeEarned + ord.commission).toFixed(2);
+          state.ledger.unshift({
+            id: Date.now(),
+            type: 'commission',
+            title: `Order #${ord.id} Cleared`,
+            meta: 'Delivery confirmed · Released to Wallet',
+            amount: ord.commission,
+            status: 'Available'
+          });
+          showToast(`Delivered! +RM ${ord.commission.toFixed(2)} moved to Available Balance.`);
+        } else {
+          showToast(`Status updated: ${MILESTONES[ord.stageIndex].label}`);
+        }
+        renderAll();
+      }
+    });
+
+    // Wallet Reinvest & Withdraw
+    $('btnReinvestOrder').addEventListener('click', () => {
+      state.useWallet = true;
+      renderBilling();
+      switchTab('order');
+      showToast('Wallet payment enabled for your next order');
+    });
+
+    $('btnOpenWithdraw').addEventListener('click', () => {
+      $('withdrawModal').classList.add('open');
+    });
+    $('btnCloseWithdraw').addEventListener('click', () => {
+      $('withdrawModal').classList.remove('open');
+    });
+
+    $('withdrawModal').querySelectorAll('[data-pct]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const pct = parseFloat(chip.dataset.pct);
+        $('withdrawAmount').value = Math.floor(state.availableBalance * pct);
+      });
+    });
+
+    $('btnConfirmWithdraw').addEventListener('click', () => {
+      const amt = parseFloat($('withdrawAmount').value);
+      if (isNaN(amt) || amt < 10) {
+        showToast('Minimum withdrawal is RM 10.00');
+        return;
+      }
+      if (amt > state.availableBalance) {
+        showToast('Amount exceeds available balance');
+        return;
+      }
+      state.availableBalance = +(state.availableBalance - amt).toFixed(2);
+      state.ledger.unshift({
+        id: Date.now(),
+        type: 'withdraw',
+        title: 'Bank Payout (Maybank ****4821)',
+        meta: 'KYC-Verified Transfer',
+        amount: -amt,
+        status: 'Completed'
+      });
+      $('withdrawModal').classList.remove('open');
+      renderAll();
+      showToast(`RM ${amt.toFixed(2)} sent to verified bank account`);
+    });
+
+    // Ledger Filters
+    $('ledgerFilters').querySelectorAll('[data-filter]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        state.ledgerFilter = chip.dataset.filter;
+        $('ledgerFilters').querySelectorAll('[data-filter]').forEach((c) => {
+          c.classList.toggle('active', c === chip);
+        });
+        renderWallet();
+      });
+    });
+
+    // Auth / 2FA Modal
+    $('btnVerifyModal').addEventListener('click', () => $('authModal').classList.add('open'));
+    $('btnCloseAuth').addEventListener('click', () => $('authModal').classList.remove('open'));
+    $('btnSaveProfile').addEventListener('click', () => {
+      $('authModal').classList.remove('open');
+      showToast('Gmail & Phone 2FA verified');
+    });
+
+    $('btnLangToggle').addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'bn' : 'en';
+      renderAll();
+      showToast(state.lang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে' : 'Language switched to English');
+    });
+
+    $('btnStartOrdering').addEventListener('click', () => {
+      switchTab('order');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    $('btnGuideEn').addEventListener('click', () => {
+      state.lang = 'en';
+      renderAll();
+    });
+
+    $('btnGuideBn').addEventListener('click', () => {
+      state.lang = 'bn';
+      renderAll();
+    });
+
+    showCompressedPreview(1, DEFAULT_PHOTO_1, 'person_photo_1.webp', 'Compressed to 32 KB WebP · Ready');
+    showCompressedPreview(2, DEFAULT_PHOTO_2, 'fomema_biodata_2.webp', 'Compressed to 30 KB WebP · Ready');
+    renderAll();
+    switchTab('guide');
+  </script>
+</body>
+</html>
